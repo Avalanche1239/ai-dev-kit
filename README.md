@@ -47,7 +47,8 @@ ai-dev-kit은 AI 코딩 에이전트가 일관된 요구사항과 개발 원칙�
 - [프로젝트 디렉터리 (v1.0 확정)](docs/planning/09-directory-structure.md)
 - [AGENTS.md 및 공통 개발 원칙 (v1.0 확정)](docs/planning/10-agents-md-design.md)
 - [Skills 상세 설계 (v1.0 확정)](docs/planning/11-skills-design.md)
-- [컨텍스트 및 상태 관리 (v0.1 초안)](docs/planning/12-context-state-management.md)
+- [컨텍스트 및 상태 관리 (v1.0 확정)](docs/planning/12-context-state-management.md)
+- [자동 검증 및 피드백 (v0.1 초안)](docs/planning/13-verification-feedback.md)
 
 ## 참고 자료
 
