@@ -40,7 +40,8 @@ ai-dev-kit은 AI 코딩 에이전트가 일관된 요구사항과 개발 원칙�
 - [기획 및 설계 문서 / 진행 현황](docs/README.md)
 - [프로젝트 개요 및 목표](docs/planning/03-project-overview.md)
 - [기능 요구사항 (v1.0 확정)](docs/planning/04-functional-requirements.md)
-- [비기능 요구사항 (v0.1 초안)](docs/planning/05-non-functional-requirements.md)
+- [비기능 요구사항 (v1.0 확정)](docs/planning/05-non-functional-requirements.md)
+- [MVP 범위 (v0.1 초안)](docs/planning/06-mvp-scope.md)
 
 ## 참고 자료
 
