@@ -1,8 +1,9 @@
 # ai-dev-kit — 프로젝트 디렉터리 설계
 
 - 문서 ID: DIR-09
-- 버전: v0.1
-- 상태: 검토 초안
+- 버전: v1.0
+- 상태: 확정
+- 확정일: 2026-12-12
 - 작성 기준일: 2026-12-12
 - 상위 문서: [FR](04-functional-requirements.md), [NFR](05-non-functional-requirements.md), [MVP](06-mvp-scope.md), [시스템 아키텍처](07-system-architecture.md), [기술스택 및 실행 환경](08-technology-stack.md)
 
@@ -171,7 +172,7 @@ target-project/
 - 루트 지침과 Skill 파일은 제품의 실제 발견 규칙에 맞춰 AGENTS.md, SKILL.md라는 이름을 사용한다.
 - 공통 디렉터리·Skill 이름은 소문자 kebab-case를 기본으로 한다. 프로젝트 문서 템플릿은 대문자 역할명과 .md를 사용하되 기존 프로젝트의 이름은 유지한다.
 - 상대경로를 사용하며 Windows 예약 파일명·대소문자만 다른 이름·절대경로·사용자 이름 하드코딩을 피한다.
-- 텍스트 원본은 UTF-8(BOM 없음)과 LF를 기본값으로 제안한다. 원본 저장소의 .gitattributes에서 해당 파일 유형을 명시하고 바이너리 파일 및 기존 프로젝트의 정책은 보호한다.
+- 텍스트 원본은 UTF-8(BOM 없음)과 LF를 기본값으로 채택한다. 원본 저장소의 .gitattributes에서 해당 파일 유형을 명시하고 바이너리 파일 및 기존 프로젝트의 정책은 보호한다.
 - .gitattributes 예시: *.md text eol=lf, *.java text eol=lf, *.py text eol=lf. 기존 대상 프로젝트에 이 규칙을 자동 적용하거나 전체 줄바꿈을 정규화하지 않는다.
 - 적용된 Skill의 references/, scripts/, assets/는 실제 필요가 생길 때만 각 Skill 내부에 추가한다. 존재하지 않는 참조 경로를 문서에 기정사실로 적지 않는다.
 
@@ -189,9 +190,9 @@ target-project/
 
 .ai-dev-kit/가 이미 다른 목적으로 사용되거나 동일 이름의 Skill이 존재하면 임의 덮어쓰기·이름 변경하지 않는다. 합의된 대체 경로 또는 기존 구성 재사용을 결정하고 실제 참조와 기록을 일치시킨다. 적용 기록이 없거나 불일치하면 현재 상태를 확인하기 전 이전 설치라고 단정하지 않는다. 재적용은 같은 버전과 동일 구성에서 불필요한 변경이 없도록 한다.
 
-## 9. 디렉터리 설계 결정안
+## 9. 디렉터리 설계 확정
 
-| ID | 결정 대상 | 추천 정책 |
+| ID | 결정 대상 | 확정 정책 |
 |---|---|---|
 | DD-01 | 원본 저장소 구성 | core/ + adapters/codex/ + docs/ + evals/, 실제 필요 시 생성 |
 | DD-02 | Codex 적용 경로 | 루트 AGENTS.md와 .agents/skills/, 기존 유효 지침 및 Skill 보존 |
@@ -200,7 +201,7 @@ target-project/
 | DD-05 | 평가 자료 및 실행 | 추적된 evals/ 원본, 저장소 외부의 분리된 실행 공간과 원시 결과 |
 | DD-06 | 파일 및 Git 정책 | UTF-8/LF·상대경로, 공유 문서 추적 및 로컬 자료 제외 |
 
-DD-01~06은 검토 초안이며 기존 MVP·아키텍처·기술 선정 정책을 변경하지 않는다. 실제 저장 형식·파일별 세부 내용·복구 절차·접근 통제는 10~16단계에서 설계한다.
+사용자가 DD-01~06을 모두 확정했다. 기존 MVP·아키텍처·기술 선정 정책을 변경하지 않는다. 실제 저장 형식·파일별 세부 내용·복구 절차·접근 통제는 10~16단계에서 설계한다.
 
 ## 10. 추적 및 검증
 
@@ -225,4 +226,4 @@ DD-01~06은 검토 초안이며 기존 MVP·아키텍처·기술 선정 정책�
 - 15: 적용 기록·백업·수동 복구 및 버전 관리.
 - 16: 로컬 기록 보호, 실제 샌드박스·승인·격리 정책.
 
-공식 Codex 문서: [AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md), [Skills](https://learn.chatgpt.com/docs/build-skills). 2026-12-12 확인. 프로젝트 Skill 발견 위치와 지침 적용의 제품 규칙은 공식 문서에 근거한다. core/, .ai-dev-kit/, evals/ 등의 경로 및 Git 정책은 이 프로젝트의 설계 제안이다. 실제 사용자 PC, 파일 배치, 인코딩, Codex 동작 및 평가 격리는 아직 검증하지 않았다.
+공식 Codex 문서: [AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md), [Skills](https://learn.chatgpt.com/docs/build-skills). 2026-12-12 확인. 프로젝트 Skill 발견 위치와 지침 적용의 제품 규칙은 공식 문서에 근거한다. core/, .ai-dev-kit/, evals/ 등의 경로 및 Git 정책은 이 프로젝트의 확정 설계다. 실제 사용자 PC, 파일 배치, 인코딩, Codex 동작 및 평가 격리는 아직 검증하지 않았다.
