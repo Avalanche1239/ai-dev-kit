@@ -1,0 +1,54 @@
+# ai-dev-kit
+
+Reusable AI development harness for coding agents.
+
+ai-dev-kit은 AI 코딩 에이전트가 일관된 요구사항과 개발 원칙을 유지하며 소프트웨어를 구현하고 검증할 수 있도록 지원하는 재사용 가능한 개발 하네스입니다.
+
+## 프로젝트 목표
+
+- 프로젝트 및 기술스택에 종속되지 않는 개발 지침과 작업 절차 재사용
+- 요구사항, 아키텍처, 의사결정 및 작업 상태의 일관성 유지
+- 실제 실행 증거에 기반한 검증 및 피드백
+- 기본 에이전트 환경과 하네스 적용 환경의 효과 비교
+- 기존 프로젝트와 사용자 설정 보호
+
+## 개발 방향
+
+- Codex 우선 지원, 향후 다른 코딩 에이전트로 확장
+- 신규 및 기존 프로젝트 지원
+- 로컬 우선, 프로젝트별 선택적 적용
+- 단일 에이전트부터 시작하고 필요한 기능만 점진적으로 확장
+- 오픈소스 공개 고려 (공개 시점과 라이선스는 미정)
+
+## 주요 구성 요소
+
+| 영역 | 책임 |
+|---|---|
+| Guidelines | 공통 및 프로젝트별 개발 지침 |
+| Context | 프로젝트 문서 및 작업 상태 |
+| Skills | 재사용 가능한 전문 작업 절차 |
+| Agents | 선택적 독립 리뷰 및 작업 위임 |
+| Verification | 자동 검증 및 피드백 |
+| Evals | 하네스 효과 및 행동 회귀 평가 |
+| Bootstrap | 설치, 초기화, 업데이트 및 복구 |
+| Adapters | 코딩 에이전트별 연동 |
+
+## 진행 상태
+
+현재 기획 및 설계 단계입니다. 아직 실행 가능한 하네스, 설치 도구 또는 검증 환경이 구현되지 않았습니다.
+
+- [기획 및 설계 문서 / 진행 현황](docs/README.md)
+- [프로젝트 개요 및 목표](docs/planning/03-project-overview.md)
+- [기능 요구사항 (초안)](docs/planning/04-functional-requirements.md)
+
+## 참고 자료
+
+- [System Prompts Leaks](https://github.com/asgeirtj/system_prompts_leaks) — 비공식 설계 참고 자료
+- [OpenAI Harness Engineering](https://openai.com/index/harness-engineering/)
+- [Anthropic Context Engineering](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
+
+외부 프롬프트는 분석 자료로만 취급하며 그대로 설치하거나 실행하지 않습니다.
+
+## 라이선스
+
+미정. 공개 전 별도로 결정합니다.
