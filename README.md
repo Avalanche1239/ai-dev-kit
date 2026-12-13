@@ -35,7 +35,7 @@ ai-dev-kit은 AI 코딩 에이전트가 일관된 요구사항과 개발 원칙�
 
 ## 진행 상태
 
-현재 기획 및 설계 단계입니다. 아직 실행 가능한 하네스, 설치 도구 또는 검증 환경이 구현되지 않았습니다.
+기획 및 설계 18단계를 완료했습니다. 다음 단계는 사용자 승인 후 RM-00 환경 점검입니다. 아직 실행 가능한 하네스, 설치 도구 또는 검증 환경이 구현되지 않았습니다.
 
 - [기획 및 설계 문서 / 진행 현황](docs/README.md)
 - [프로젝트 개요 및 목표](docs/planning/03-project-overview.md)
@@ -52,7 +52,8 @@ ai-dev-kit은 AI 코딩 에이전트가 일관된 요구사항과 개발 원칙�
 - [Evals 및 성능 비교 (v1.0 확정)](docs/planning/14-evals-performance-comparison.md)
 - [설치·업데이트·롤백 (v1.0 확정)](docs/planning/15-installation-update-rollback.md)
 - [보안 및 권한 정책 (v1.0 확정)](docs/planning/16-security-permissions.md)
-- [개발 로드맵 (v0.1 초안)](docs/planning/17-development-roadmap.md)
+- [개발 로드맵 (v1.0 확정)](docs/planning/17-development-roadmap.md)
+- [전체 문서 정합성 및 미결정 사항 검토 (v1.0 검토 완료)](docs/planning/18-design-consistency-review.md)
 
 ## 참고 자료
 
