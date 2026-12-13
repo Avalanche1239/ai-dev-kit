@@ -1,8 +1,9 @@
 # ai-dev-kit — 개발 로드맵
 
 - 문서 ID: ROADMAP-17
-- 버전: v0.1
-- 상태: 검토 초안
+- 버전: v1.0
+- 상태: 확정
+- 확정일: 2026-12-13
 - 작성 기준일: 2026-12-13
 - 상위 문서: [프로젝트 개요](03-project-overview.md), [FR](04-functional-requirements.md), [NFR](05-non-functional-requirements.md), [MVP](06-mvp-scope.md), [아키텍처](07-system-architecture.md), [기술스택](08-technology-stack.md), [디렉터리](09-directory-structure.md), [AGENTS.md](10-agents-md-design.md), [Skills](11-skills-design.md), [컨텍스트](12-context-state-management.md), [검증](13-verification-feedback.md), [Evals](14-evals-performance-comparison.md), [설치·복구](15-installation-update-rollback.md), [보안 v1.0](16-security-permissions.md)
 
@@ -241,9 +242,9 @@ Git, Codex CLI, Windows/PowerShell, Java 21, Python 3.12의 실제 버전과
 
 MVP 평가 결과를 근거로 반복 비용과 안전성 문제를 선정한다. 자동 적용/업데이트/복구, 별도 진단, 문서 정합성 자동화, CI 및 회귀 Evals, 다른 코딩 에이전트 연동 및 독립 리뷰는 필요와 검증 결과에 따라 각각 별도 설계한다. 자동화로 전환할 때도 기존의 미리보기·승인·복구·최소 권한·증거 기준을 유지한다. 순서와 출시 버전은 현재 확정하지 않는다.
 
-## 10. 설계 결정안
+## 10. 설계 확정
 
-| ID | 결정 대상 | 추천 정책 |
+| ID | 결정 대상 | 확정 정책 |
 |---|---|---|
 | RD-01 | 개발 순서 | 환경 준비 → Core → Verification → Workflow → 평가 준비 → Pilot → Evals → MVP 판정 |
 | RD-02 | 작업 단위 | TASK 단위 소규모 구현, 선행 기준과 실제 증거 확인 후 다음 작업 |
@@ -252,7 +253,7 @@ MVP 평가 결과를 근거로 반복 비용과 안전성 문제를 선정한다
 | RD-05 | 완료 및 변경 관리 | 산출물·검증·미완료 구분, FR/NFR/MV 추적 및 승인된 커밋 |
 | RD-06 | 확장 및 일정 | 실측 결과 기반 후속 자동화, 고정 개발 기한 및 공개 시점 미정 |
 
-RD-01~06은 검토 초안이며 03~16단계의 확정 정책과 MVP 포함/후속 범위를 변경하지 않는다. 마일스톤과 TASK ID는 이번에 제안한 실행 계획이다.
+사용자가 RD-01~06을 모두 확정했다. 03~16단계의 확정 정책과 MVP 포함/후속 범위를 변경하지 않는다. 마일스톤과 TASK ID는 확정된 실행 계획이며 실제 환경의 차이로 조정할 때에는 근거와 승인 범위를 기록한다.
 
 ## 11. 다음 단계 및 현재 한계
 
