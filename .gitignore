@@ -1,0 +1,10 @@
+# 로컬 전용 인계·검증 로그·백업
+/.ai-dev-kit/local/
+
+# Java fixture의 컴파일 출력 후보
+/evals/fixtures/java/out/
+/evals/fixtures/java/**/*.class
+
+# Python 캐시 및 바이트코드
+__pycache__/
+*.py[co]
