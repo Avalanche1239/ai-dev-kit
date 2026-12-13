@@ -49,7 +49,8 @@ ai-dev-kit은 AI 코딩 에이전트가 일관된 요구사항과 개발 원칙�
 - [Skills 상세 설계 (v1.0 확정)](docs/planning/11-skills-design.md)
 - [컨텍스트 및 상태 관리 (v1.0 확정)](docs/planning/12-context-state-management.md)
 - [자동 검증 및 피드백 (v1.0 확정)](docs/planning/13-verification-feedback.md)
-- [Evals 및 성능 비교 (v0.1 초안)](docs/planning/14-evals-performance-comparison.md)
+- [Evals 및 성능 비교 (v1.0 확정)](docs/planning/14-evals-performance-comparison.md)
+- [설치·업데이트·롤백 (v0.1 초안)](docs/planning/15-installation-update-rollback.md)
 
 ## 참고 자료
 
