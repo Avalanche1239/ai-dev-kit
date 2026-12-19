@@ -79,7 +79,7 @@ $resolved = git -C $src rev-parse --verify "$commit^{commit}"
 Assert-Step ($LASTEXITCODE -eq 0 -and $resolved -eq $commit) "원본 commit $commit"
 Assert-Step (-not (Test-Path -LiteralPath $stage)) '새 준비 공간'
 New-Item -ItemType Directory -Path $stage | Out-Null
-git -C $src archive -o (Join-Path $stage 'source.tar') $commit @paths
+git -C $src -c core.autocrlf=false archive -o (Join-Path $stage 'source.tar') $commit @paths
 Assert-Step ($LASTEXITCODE -eq 0) 'git archive'
 tar -xf (Join-Path $stage 'source.tar') -C $stage
 Assert-Step ($LASTEXITCODE -eq 0) 'tar 추출'
@@ -92,6 +92,7 @@ foreach ($p in $paths) {
 ```
 
 - 원본 작업 트리의 미커밋 파일을 배포하지 않는다. 고정 commit에서 꺼낸 파일만 쓴다.
+- `-c core.autocrlf=false`는 이 명령에만 적용된다. `.gitattributes`가 줄바꿈을 정하지 않은 파일도 commit blob과 같은 바이트로 꺼낸다. 전역·시스템 Git 설정은 바꾸지 않는다.
 - 준비 공간은 대상 프로젝트 밖에 둔다. 적용이 끝난 뒤 지우는 것은 사용자가 따로 정한다.
 
 ### [N3] 대상 Git 루트와 기존 상태
