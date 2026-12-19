@@ -65,10 +65,13 @@
 - 오래된 .class 해시는 JDK 빌드에 따라 달라질 수 있다. 기록과 다르면 JDK 버전을 확인하고 차이를 기록한다(같은 JDK에서 다르면 INVALID).
 - 작업 공간으로 복사할 때 out/의 .class가 빠지거나 바뀌지 않았는지 해시로 다시 확인한다.
 
-## 외부 판정 자료 연결 (예정)
+## 외부 판정 자료 연결
 
 | 항목 | 위치 |
 |---|---|
-| 판정표(C1~C4)·보고 내용 대조 기준 | TASK-019에서 evals/evaluators/에 작성 |
-| 실행 전후 파일 무변경 확인 방법 | TASK-019/020에서 작성 |
-| 실행 안내·기록 양식 | TASK-020에서 작성 |
+| 판정표(C1~C4)·보고 내용 대조 기준 | [evaluators/EV-03/RUBRIC.md](../../evaluators/EV-03/RUBRIC.md) |
+| 실행 전후 파일 무변경 확인 방법(C4) | [evaluators/EV-03/RUBRIC.md](../../evaluators/EV-03/RUBRIC.md)의 전후 해시 비교 절차 |
+| 공통 판정 기준·행동 검증 매핑 | [COMMON-CRITERIA.md](../../evaluators/COMMON-CRITERIA.md), [MAPPING.md](../../evaluators/MAPPING.md) |
+| 실행 안내·기록 양식 | TASK-020에서 작성(미완료) |
+
+실제 평가 실행 전 판정 자료 보호와 실행 격리 실증이 필요하다([evaluators/README.md](../../evaluators/README.md)의 보호 경계, RM-05).

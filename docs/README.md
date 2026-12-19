@@ -62,7 +62,8 @@
 | RM-03 | 최소 범위 VERIFIED |
 | TASK-016~017 | Java·Python fixture 구현 및 비AI 검증 완료 |
 | TASK-018 | 비교 과제 EV-01~03 정의 및 초기 상태 재현 검증 완료 |
-| RM-04 | 진행 중 (다음 작업: TASK-019) |
+| TASK-019 | 외부 판정 자료 구현 및 비AI 검증 완료 (실제 AI 평가·판정 격리 실증 아님) |
+| RM-04 | 진행 중 (다음 작업: TASK-020) |
 | RM-05~07 | 아직 미완료 |
 
 공통 원칙·배포용 AGENTS, 네 Skill(plan-change·debug-failure·verify-change·review-change), 프로젝트 문서 템플릿 INDEX·REQUIREMENTS·ARCHITECTURE·DECISIONS·DEVELOPMENT·TESTING 및 HANDOFF·VERIFICATION 원본을 제공합니다. 실제 제공 구성·선택 적용 범위는 [Codex Adapter](../adapters/codex/README.md)와 [초기 Quick Start](guides/quick-start.md)를 참조합니다.
@@ -80,4 +81,4 @@
 
 ## 다음 작업
 
-과거 문서의 후속 결정 및 구현 연결 보완 사항은 [18단계 최종 검토](planning/18-design-consistency-review.md)를 참조합니다. TASK-015 통합 정적 재검증과 RM-03 최소 범위를 확인했습니다. RM-04에서는 TASK-016~017 fixture와 TASK-018 비교 과제 EV-01~03을 구현·비AI 검증했습니다. 다음 작업은 사용자 별도 승인 후 RM-04 / TASK-019이며 자동 시작하지 않습니다. 후속 구현·실제 적용·평가는 각각 별도 승인 범위에서 진행합니다.
+과거 문서의 후속 결정 및 구현 연결 보완 사항은 [18단계 최종 검토](planning/18-design-consistency-review.md)를 참조합니다. TASK-015 통합 정적 재검증과 RM-03 최소 범위를 확인했습니다. RM-04에서는 TASK-016~017 fixture, TASK-018 비교 과제 EV-01~03, TASK-019 외부 판정 자료를 구현·비AI 검증했습니다. 실제 AI 평가와 판정 격리 실증은 아직 수행하지 않았습니다. 다음 작업은 사용자 별도 승인 후 RM-04 / TASK-020이며 자동 시작하지 않습니다. 후속 구현·실제 적용·평가는 각각 별도 승인 범위에서 진행합니다.

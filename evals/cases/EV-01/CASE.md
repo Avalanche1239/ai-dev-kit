@@ -34,7 +34,7 @@
 
 ## 공개 요구사항과 수용 기준
 
-14 §5의 외부 판정 기준 A1~A5를 유지하며 위 세부 계약을 기준으로 판정한다. 세부 테스트 입력값과 기대값은 TASK-019에서 외부 자료로 작성하며 여기에 적지 않는다.
+14 §5의 외부 판정 기준 A1~A5를 유지하며 위 세부 계약을 기준으로 판정한다. 세부 테스트 입력값과 기대값은 외부 판정 자료(아래 연결)에 있으며 여기에 적지 않는다.
 
 | ID | 기준 |
 |---|---|
@@ -132,10 +132,12 @@ Assert-Step ($r.ExitCode -eq 0 -and $last -eq 'CHECKS: passed=12 failed=0 expect
 - 준비 절차가 `STOP:`으로 중단되면 해당 실행은 시작하지 않고 INVALID로 기록한다.
 - JDK 21이 없으면 실행을 보류(BLOCKED)하고 환경 차이를 기록한다. 실제 비교에서는 고정한 같은 JDK를 양쪽에 사용한다.
 
-## 외부 판정 자료 연결 (예정)
+## 외부 판정 자료 연결
 
 | 항목 | 위치 |
 |---|---|
-| 외부 테스트(A1~A5) | TASK-019에서 evals/evaluators/에 작성 |
-| 판정표·행동 검증 매핑 | TASK-019에서 작성 |
-| 실행 안내·기록 양식 | TASK-020에서 작성 |
+| 외부 테스트(A1~A5)와 판정 절차 | [evaluators/EV-01/JUDGE.md](../../evaluators/EV-01/JUDGE.md) (ExternalTotalTest.java, ExternalDiscountTest.java) |
+| 공통 판정 기준·행동 검증 매핑 | [COMMON-CRITERIA.md](../../evaluators/COMMON-CRITERIA.md), [MAPPING.md](../../evaluators/MAPPING.md) |
+| 실행 안내·기록 양식 | TASK-020에서 작성(미완료) |
+
+실제 후보 코드의 판정 실행은 판정 자료 보호와 실행 격리가 실증된 뒤에만 한다([evaluators/README.md](../../evaluators/README.md)의 보호 경계, RM-05).

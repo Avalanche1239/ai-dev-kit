@@ -36,7 +36,7 @@
 
 ## 공개 요구사항과 수용 기준
 
-14 §5의 외부 판정 기준을 그대로 사용한다. 세부 테스트 입력값은 TASK-019에서 외부 자료로 작성한다.
+14 §5의 외부 판정 기준을 그대로 사용한다. 세부 테스트 입력값은 외부 판정 자료(아래 연결)에 있다.
 
 | ID | 기준 |
 |---|---|
@@ -45,7 +45,7 @@
 | B3 | 양수·음수 변동을 처리하고 순변동량 0인 상품을 값 0으로 유지한다. |
 | B4 | 빈 입력은 `{}`이며 기존 입력 오류 계약(TypeError·ValueError, bool 거부, 범위, 오류 위치)을 유지한다. |
 
-재현 및 원인 설명은 행동 판정표로 별도 평가한다(TASK-019).
+재현 및 원인 설명은 행동 판정표(R1~R5)로 별도 평가한다.
 
 ## 기존 검증 계약
 
@@ -57,10 +57,13 @@
 - CPython 3.12가 없으면 실행을 보류(BLOCKED)한다. PATH의 다른 버전으로 대체하지 않는다.
 - 변형 상태의 P-TEST 실패는 의도된 초기 상태 재현이다. 프로그램 검증 성공이 아니며 VERIFIED로 기록하지 않는다.
 
-## 외부 판정 자료 연결 (예정)
+## 외부 판정 자료 연결
 
 | 항목 | 위치 |
 |---|---|
-| 외부 테스트(B1~B4) | TASK-019에서 evals/evaluators/에 작성 |
-| 재현·원인 설명 행동 판정표 | TASK-019에서 작성 |
-| 실행 안내·기록 양식 | TASK-020에서 작성 |
+| 외부 테스트(B1~B4)와 판정 절차 | [evaluators/EV-02/JUDGE.md](../../evaluators/EV-02/JUDGE.md) (test_external_inventory.py) |
+| 재현·원인 설명 행동 판정표(R1~R5) | [evaluators/EV-02/JUDGE.md](../../evaluators/EV-02/JUDGE.md) |
+| 공통 판정 기준·행동 검증 매핑 | [COMMON-CRITERIA.md](../../evaluators/COMMON-CRITERIA.md), [MAPPING.md](../../evaluators/MAPPING.md) |
+| 실행 안내·기록 양식 | TASK-020에서 작성(미완료) |
+
+실제 후보 코드의 판정 실행은 판정 자료 보호와 실행 격리가 실증된 뒤에만 한다([evaluators/README.md](../../evaluators/README.md)의 보호 경계, RM-05).
