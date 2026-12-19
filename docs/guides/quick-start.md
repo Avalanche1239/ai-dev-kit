@@ -30,7 +30,7 @@ Git 루트·branch·HEAD·staged/unstaged/미추적 변경, 유효 AGENTS·overr
 
 ## 6. 백업과 적용 기록
 
-정식 INSTALLATION 원본 양식과 JOURNAL 안내는 TASK-021에서 완성할 예정이다. 지금도 [15단계 §5~7](../planning/15-installation-update-rollback.md)에 따라 최소 기록을 수동 작성해야 한다.
+공유 적용 기록은 [INSTALLATION 원본 양식](../../core/templates/records/INSTALLATION.md), 로컬 작업 기록은 [JOURNAL 원본 양식과 운영 기준](../../core/templates/records/JOURNAL.md)을 사용한다. 기준은 [15단계 §5~7](../planning/15-installation-update-rollback.md)이다. 실제 복구 절차와 신규·기존 프로젝트 전체 적용 가이드는 TASK-022 범위다.
 
 - 변경 전에 JOURNAL에 operation ID·원본 SHA·대상 초기 상태와 HEAD·승인 범위·파일별 작업·오류와 재개/복구 단계를 기록한다.
 - 기존 관리 파일은 바이트·인코딩·줄바꿈을 보존해 백업하고 실제 읽기·식별 근거를 확인한다. 새 파일은 적용 전 ABSENT로 기록한다. Git HEAD만으로 미커밋·미추적 파일의 복구를 보장하지 않는다.
@@ -51,6 +51,8 @@ Git 루트·branch·HEAD·staged/unstaged/미추적 변경, 유효 AGENTS·overr
 | `core/templates/project/REQUIREMENTS.md`, `ARCHITECTURE.md`, `DECISIONS.md`, `DEVELOPMENT.md`, `TESTING.md` | `docs/`의 해당 문서 또는 같은 역할의 기존 문서·섹션 | 기존 원본 재사용 우선, 필요할 때만 실제 값으로 작성 |
 | `core/templates/records/HANDOFF.md` | `.ai-dev-kit/local/HANDOFF.md` 또는 기존 인계 위치 | 중단·재개가 필요하고 쓰기가 승인된 경우만 사용 |
 | `core/templates/records/VERIFICATION.md` | `.ai-dev-kit/local/verification/`의 작업별 기록 또는 기존 증거 위치 | 필요한 실제 검사 증거만 기록 |
+| `core/templates/records/INSTALLATION.md` | `.ai-dev-kit/INSTALLATION.md` | 적용 작업마다 필수, 공유 가능한 기록(비밀값·절대 경로·백업 원문 제외) |
+| `core/templates/records/JOURNAL.md` | `.ai-dev-kit/local/backups/<operation-id>/JOURNAL.md` 또는 승인된 외부 보호 위치 | 파일 변경 전에 작성, 로컬 전용 |
 | 필요한 로컬 제외 규칙 | 기존 `.gitignore` 등 | `.ai-dev-kit/local/`에 필요한 최소 변경만 승인 후 적용 |
 
 원본의 자체 개발용 루트 AGENTS.md, 설계 문서 전체, `.gitignore`·`.gitattributes` 전체를 대상에 복사하지 않는다. 공유할 공통 원칙·설치 기록까지 제외하도록 `.ai-dev-kit/` 전체를 무시하지 않는다. 제외 규칙은 보안 경계가 아니며 이미 추적 중인 파일에는 소급 적용되지 않는다.
@@ -83,8 +85,10 @@ Git 루트·branch·HEAD·staged/unstaged/미추적 변경, 유효 AGENTS·overr
 
 ## 11. 미구현 기능 및 다음 단계
 
-네 Skill과 위 프로젝트 문서·검증 계약·인계·검증 기록의 원본 템플릿은 구현돼 있다. 다음은 여전히 후속 범위다: 정식 INSTALLATION 양식, 완전한 신규·기존 수동 적용 및 복구 가이드, Java/Python 정식 평가 fixture, 외부 평가 기준과 Evals, 전체 설치·발동/비발동·세션 재개·두 스택 행동·컨텍스트 효과·복구·보안·통제 비교 검증. 기존 격리 임시 Smoke·VERIFY 자료를 정식 fixture·전체 검증 완료로 간주하지 않는다.
+구현된 원본: 네 Skill, 프로젝트 문서·검증 계약·인계·검증 기록 템플릿, INSTALLATION·JOURNAL 원본 템플릿, Java·Python 정식 평가 fixture, EV-01~03 과제와 변형 초기 상태, 외부 테스트와 판정표, 평가 실행 안내와 기록 양식([evals/README.md](../../evals/README.md)).
 
-TASK-021·022의 정식 양식·가이드 전체 구현은 이 안내 수정에 포함하지 않는다. 현재 없는 후속 가이드로 연결하거나 전체 하네스가 동작한다고 주장하지 않는다. 기존 RM-01·RM-02의 최소 결합 판정과 과거 평가 UNKNOWN은 Adapter에 설명한 범위로 유지한다.
+아직 하지 않은 것: 완전한 신규·기존 수동 적용 및 복구 가이드, 실제 신규·기존 프로젝트 적용, 두 스택 행동 검증, 보안·평가 격리 실증, 실제 EV-01~03 Baseline/Harness 비교, 전체 MVP 검증. 기존 L2 행동 확인 5회(Smoke 2회, VERIFY 3회)의 증거와 UNKNOWN 판정은 그대로 유지하며, 기존 격리 임시 Smoke·VERIFY 자료를 정식 fixture나 전체 검증 완료로 간주하지 않는다.
+
+TASK-022의 신규·기존 적용 및 복구 가이드 전체 구현은 이 안내 수정에 포함하지 않는다. 현재 없는 후속 가이드로 연결하거나 전체 하네스가 동작한다고 주장하지 않는다. 기존 RM-01·RM-02의 최소 결합 판정과 과거 평가 UNKNOWN은 Adapter에 설명한 범위로 유지한다.
 
 적용·새 세션 실행·후속 구현은 각각 승인 범위를 확인한다. 이 가이드 작성과 정적 검증만으로 실제 설치·안전성·성능 개선이 검증되지는 않는다.

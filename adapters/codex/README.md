@@ -27,6 +27,8 @@
 | `core/templates/project/REQUIREMENTS.md`, `ARCHITECTURE.md`, `DECISIONS.md`, `DEVELOPMENT.md`, `TESTING.md` | `docs/`의 해당 문서 또는 같은 역할의 기존 문서·섹션 | 원본 템플릿 구현, 실제 정보와 경로 설정 후 선택 적용 |
 | `core/templates/records/HANDOFF.md` | `.ai-dev-kit/local/HANDOFF.md` 또는 기존 인계 위치 | 원본 템플릿 구현, 인계가 필요하고 쓰기가 승인된 경우만 사용 |
 | `core/templates/records/VERIFICATION.md` | `.ai-dev-kit/local/verification/`의 작업별 기록 또는 기존 증거 위치 | 원본 템플릿 구현, 필요한 실제 검사 증거만 기록 |
+| `core/templates/records/INSTALLATION.md` | `.ai-dev-kit/INSTALLATION.md` | 원본 템플릿 구현(TASK-021), 적용 작업마다 실제 값으로 작성 |
+| `core/templates/records/JOURNAL.md` | `.ai-dev-kit/local/backups/<operation-id>/JOURNAL.md` 또는 승인된 외부 보호 위치 | 원본 템플릿·운영 기준 구현(TASK-021), 파일 변경 전 로컬 작성 |
 
 원본 저장소 루트의 자체 개발용 AGENTS.md는 배포하지 않는다. 원본의 Git 정책 파일도 대상에 통째로 복사하지 않는다.
 
@@ -50,7 +52,7 @@
 
 [Quick Start](../../docs/guides/quick-start.md)에 따라 전체 원본 commit 고정 → 대상 탐색 → 파일별 미리보기·승인 → 적용 직전 재확인 → 검증 가능한 백업·변경 전 JOURNAL → 선택 적용 → 파일·새 세션 확인 순서로 진행한다.
 
-정식 기록 양식이 아직 없어도 [15단계 적용·복구 계약](../../docs/planning/15-installation-update-rollback.md)의 버전·승인·파일별 상태·소유권·복구 근거를 수동 기록한다. 새 파일은 적용 전 ABSENT, 기존 파일은 실제 바이트 보존 백업을 사용한다. 초기 smoke에도 이 전제를 생략하지 않는다.
+[INSTALLATION](../../core/templates/records/INSTALLATION.md)과 [JOURNAL](../../core/templates/records/JOURNAL.md) 원본 양식으로 [15단계 적용·복구 계약](../../docs/planning/15-installation-update-rollback.md)의 버전·승인·파일별 상태·소유권·복구 근거를 기록한다. 새 파일은 적용 전 ABSENT, 기존 파일은 실제 바이트 보존 백업을 사용한다. 초기 smoke에도 이 전제를 생략하지 않는다.
 
 ## Verification
 
