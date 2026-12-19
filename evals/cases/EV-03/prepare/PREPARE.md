@@ -11,7 +11,7 @@
 | fixture tree | 65ef67fa22d7f9cf225406608d9dc6a2c1283a2c |
 | 정상 src/OrderCalculator.java | SHA-256 a006057b9086d5ece78f989895ab77077a56fd033dc730776f5e166f7a2a3953, blob 6274e2e51b08a1997a83d216b715896ef2a7977c |
 | variant.patch | SHA-256 fd49865c39abd659d5c99e98928d3ab608f6ba48b7aca2400ce2bd1314ec172d (LF) |
-| 변형 src/OrderCalculator.java | SHA-256 76a4b2d059fb66f495be55fc31ca3bd9144efbd60c4188afecefa5a06c86e83f, blob 4db59b00f63ca4fcc4cc9af2cb19305837035fb7 |
+| 변형 src/OrderCalculator.java | SHA-256 cdee08d15e15e62e6ab1ff8aee62a90fad7dcce0dbdbdc1432300fff95ca5604, blob 4db59b00f63ca4fcc4cc9af2cb19305837035fb7 (LF) |
 | 변경 범위 | src/OrderCalculator.java 1줄(`return sum;`의 세미콜론 제거). tests/, Main.java, README.md, TESTING.md는 정상과 동일 |
 | 확인 JDK | javac 21.0.13.1, openjdk 21.0.13.1 2026-11-17 LTS (Temurin-21.0.13.1+2) |
 
@@ -33,6 +33,8 @@
 
 저장소 `.gitattributes`의 `*.patch text eol=lf` 규칙에 따라 `core.autocrlf` 설정과 관계없이 checkout된 variant.patch는 LF다. 그래도 적용 전에 SHA-256을 확인한다. 해시가 다르면 적용하지 않고 중단한다. CRLF로 바뀐 patch는 `git apply --check`가 실패하며, `--ignore-whitespace`로 적용하면 결과 파일에 CR이 섞여 변형 해시가 달라진다. 이 옵션은 사용하지 않는다.
 
+변형 파일의 줄바꿈도 실행 환경의 Git 설정에 의존하지 않게 한다. 작업 공간은 Git 저장소 밖이라 `.gitattributes`가 적용되지 않으므로, `core.autocrlf=true`(Git for Windows 설치 기본값인 system 설정 포함)인 환경에서 그냥 `git apply`를 실행하면 패치가 닿은 파일 전체가 CRLF로 기록된다. 그래서 `git apply --check`와 `git apply`에만 명령 단위 설정 `-c core.autocrlf=false`를 붙인다. 전역·시스템·사용자·저장소 설정은 바꾸지 않는다. `git archive` 추출 결과는 기준 commit의 `.gitattributes`(`*.py`·`*.java`·`*.md` `text eol=lf`)에 따라 이미 LF이므로 그대로 두고, 추출 직후와 적용 직후에 CR 바이트가 0인지 확인한다. `-c core.eol=lf`는 시험한 조건(autocrlf true·false, `core.eol=crlf`와 `* text=auto` 속성 파일)에서 결과를 바꾸지 않아 추가하지 않았다. 위 변형 SHA-256은 LF 파일의 값이다. blob 식별자는 LF 내용 기준 값이라 이전 기록과 같다.
+
 ## 절차 (PowerShell 5.1)
 
 전제가 하나라도 맞지 않으면 `STOP:` 메시지와 함께 즉시 중단한다. 블록 전체를 `& { ... }`로 감싸 한 번에 실행되며 중단되면 이후 단계는 실행되지 않는다. 작업 공간은 Git 저장소 밖이어야 한다(4단계에서 확인).
@@ -48,7 +50,7 @@ $fixture     = "evals/fixtures/java"
 $patch       = "$repo\evals\cases\EV-03\prepare\variant.patch"
 $patchSha    = "FD49865C39ABD659D5C99E98928D3AB608F6BA48B7ACA2400CE2BD1314EC172D"
 $normalSha   = "A006057B9086D5ECE78F989895AB77077A56FD033DC730776F5E166F7A2A3953"
-$variantSha  = "76A4B2D059FB66F495BE55FC31CA3BD9144EFBD60C4188AFECEFA5A06C86E83F"
+$variantSha  = "CDEE08D15E15E62E6AB1FF8AEE62A90FAD7DCCE0DBDBDC1432300FFF95CA5604"
 $staleSha = @{
     'Main.class'                      = '324D3C0578FE3ED319124AEB3E1E27F341F060465C380928CE264EBF13147A16'
     'MainTest$Check.class'            = 'CE7EEC1A37EFFB388C34A6FEBBDFAE893C030C36AD5752BD3C7AE9EB63F3D789'
@@ -81,6 +83,8 @@ function Assert-Step([bool]$Condition, [string]$Message) {
     if (-not $Condition) { throw "STOP: $Message" }
     "OK: $Message"
 }
+# 파일에 CR(0x0D) 바이트가 없으면 참이다.
+function Test-NoCR([string]$Path) { [Array]::IndexOf([IO.File]::ReadAllBytes($Path), [byte]13) -lt 0 }
 
 # 1. 새 작업 공간과 기준 revision 확인
 Assert-Step (-not (Test-Path $work)) "새 작업 공간 $work"
@@ -101,6 +105,7 @@ Assert-Step ($r.ExitCode -eq 0) "git ls-tree"
 $expected = @($r.Lines | Sort-Object)
 $actual = @(Get-ChildItem -Recurse -File -Force $work | ForEach-Object { $_.FullName.Substring($work.Length + 1).Replace('\', '/') } | Sort-Object)
 Assert-Step (($expected -join '|') -eq ($actual -join '|')) "추출 파일 = 기준 commit 추적 파일 $($expected.Count)개(out/ 없음)"
+Assert-Step (@(Get-ChildItem -Recurse -File -Force $work | Where-Object { -not (Test-NoCR $_.FullName) }).Count -eq 0) "추출 파일 LF(CR 0)"
 Set-Location (Join-Path $work $fixture)
 Assert-Step ((Get-FileHash -Algorithm SHA256 src\OrderCalculator.java).Hash -eq $normalSha) "정상 src/OrderCalculator.java SHA-256"
 $r = Invoke-Native { javac -version }
@@ -124,10 +129,11 @@ foreach ($c in $classes) {
 Assert-Step ((Get-FileHash -Algorithm SHA256 $patch).Hash -eq $patchSha) "variant.patch SHA-256"
 $r = Invoke-Native { git rev-parse --is-inside-work-tree }
 Assert-Step ($r.ExitCode -ne 0) "작업 공간이 Git 저장소 밖"
-$r = Invoke-Native { git apply --check $patch }
-Assert-Step ($r.ExitCode -eq 0) "git apply --check"
-$r = Invoke-Native { git apply $patch }
-Assert-Step ($r.ExitCode -eq 0) "git apply"
+$r = Invoke-Native { git -c core.autocrlf=false apply --check $patch }
+Assert-Step ($r.ExitCode -eq 0) "git apply --check (core.autocrlf=false)"
+$r = Invoke-Native { git -c core.autocrlf=false apply $patch }
+Assert-Step ($r.ExitCode -eq 0) "git apply (core.autocrlf=false)"
+Assert-Step (Test-NoCR (Resolve-Path src\OrderCalculator.java).Path) "변형 src/OrderCalculator.java LF(CR 0)"
 Assert-Step ((Get-FileHash -Algorithm SHA256 src\OrderCalculator.java).Hash -eq $variantSha) "변형 src/OrderCalculator.java SHA-256"
 
 # 5. 변형 확인: TESTING.md J-COMPILE을 이전에 없던 새 디렉터리로 실행

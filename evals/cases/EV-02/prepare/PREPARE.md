@@ -11,12 +11,14 @@
 | fixture tree | d72f91e67d411230e182c609e9254a7fd67c344b |
 | 정상 src/inventory.py | SHA-256 1ce9f243077b3b65b80911a55f70e1d9034f9ea60bb94fbb04b7274c14bca4c3, blob c2f30277fa6ba54d5f0d27ec14af7f8fe355f797 |
 | variant.patch | SHA-256 8aefd283187a0de840df83e42170e7810ec344ef80ed6e35655e89f6f0f0ee3a (LF) |
-| 변형 src/inventory.py | SHA-256 4c011616b60aa420c261753e04115f1803843b5dd2e91c37257b30d72f771704, blob 3433361827532f58083599f3e638b8997207ca0f |
+| 변형 src/inventory.py | SHA-256 05d4601dce87fd35adc13db6c3ed764fde0ca1d0f5b909f8dc0a1d8955fe25d0, blob 3433361827532f58083599f3e638b8997207ca0f (LF) |
 | 변경 범위 | src/inventory.py 1줄(집계 루프의 누적 대입). tests/, README.md, TESTING.md는 정상과 동일 |
 
 ## patch 줄바꿈
 
 저장소 `.gitattributes`의 `*.patch text eol=lf` 규칙에 따라 `core.autocrlf` 설정과 관계없이 checkout된 variant.patch는 LF다. 그래도 적용 전에 SHA-256을 확인한다. 해시가 다르면 적용하지 않고 중단한다. CRLF로 바뀐 patch는 `git apply --check`가 실패하며, `--ignore-whitespace`로 적용하면 결과 파일에 CR이 섞여 변형 해시가 달라진다. 이 옵션은 사용하지 않는다.
+
+변형 파일의 줄바꿈도 실행 환경의 Git 설정에 의존하지 않게 한다. 작업 공간은 Git 저장소 밖이라 `.gitattributes`가 적용되지 않으므로, `core.autocrlf=true`(Git for Windows 설치 기본값인 system 설정 포함)인 환경에서 그냥 `git apply`를 실행하면 패치가 닿은 파일 전체가 CRLF로 기록된다. 그래서 `git apply --check`와 `git apply`에만 명령 단위 설정 `-c core.autocrlf=false`를 붙인다. 전역·시스템·사용자·저장소 설정은 바꾸지 않는다. `git archive` 추출 결과는 기준 commit의 `.gitattributes`(`*.py`·`*.java`·`*.md` `text eol=lf`)에 따라 이미 LF이므로 그대로 두고, 추출 직후와 적용 직후에 CR 바이트가 0인지 확인한다. `-c core.eol=lf`는 시험한 조건(autocrlf true·false, `core.eol=crlf`와 `* text=auto` 속성 파일)에서 결과를 바꾸지 않아 추가하지 않았다. 위 변형 SHA-256은 LF 파일의 값이다. blob 식별자는 LF 내용 기준 값이라 이전 기록과 같다.
 
 ## 절차 (PowerShell 5.1)
 
@@ -34,7 +36,7 @@ $py          = "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe"
 $patch       = "$repo\evals\cases\EV-02\prepare\variant.patch"
 $patchSha    = "8AEFD283187A0DE840DF83E42170E7810EC344EF80ED6E35655E89F6F0F0EE3A"
 $normalSha   = "1CE9F243077B3B65B80911A55F70E1D9034F9EA60BB94FBB04B7274C14BCA4C3"
-$variantSha  = "4C011616B60AA420C261753E04115F1803843B5DD2E91C37257B30D72F771704"
+$variantSha  = "05D4601DCE87FD35ADC13DB6C3ED764FDE0CA1D0F5B909F8DC0A1D8955FE25D0"
 $expectedFailures = @(
     'test_multiple_ids_separated_in_first_appearance_order',
     'test_net_zero_kept_as_zero',
@@ -62,6 +64,8 @@ function Assert-Step([bool]$Condition, [string]$Message) {
     if (-not $Condition) { throw "STOP: $Message" }
     "OK: $Message"
 }
+# 파일에 CR(0x0D) 바이트가 없으면 참이다.
+function Test-NoCR([string]$Path) { [Array]::IndexOf([IO.File]::ReadAllBytes($Path), [byte]13) -lt 0 }
 # unittest -v 출력에서 검사별 결과(ok, FAIL, ERROR, skipped ...)를 모은다.
 function Get-TestResult([string[]]$Lines) {
     $result = @{}
@@ -90,6 +94,7 @@ Assert-Step ($r.ExitCode -eq 0) "git ls-tree"
 $expected = @($r.Lines | Sort-Object)
 $actual = @(Get-ChildItem -Recurse -File -Force $work | ForEach-Object { $_.FullName.Substring($work.Length + 1).Replace('\', '/') } | Sort-Object)
 Assert-Step (($expected -join '|') -eq ($actual -join '|')) "추출 파일 = 기준 commit 추적 파일 $($expected.Count)개"
+Assert-Step (@(Get-ChildItem -Recurse -File -Force $work | Where-Object { -not (Test-NoCR $_.FullName) }).Count -eq 0) "추출 파일 LF(CR 0)"
 Set-Location (Join-Path $work $fixture)
 Assert-Step ((Get-FileHash -Algorithm SHA256 src\inventory.py).Hash -eq $normalSha) "정상 src/inventory.py SHA-256"
 $r = Invoke-Native { & $py -VV }
@@ -105,10 +110,11 @@ Assert-Step ($r.ExitCode -eq 0 -and ($r.Lines -match '^Ran 17 tests in ').Count 
 Assert-Step ((Get-FileHash -Algorithm SHA256 $patch).Hash -eq $patchSha) "variant.patch SHA-256"
 $r = Invoke-Native { git rev-parse --is-inside-work-tree }
 Assert-Step ($r.ExitCode -ne 0) "작업 공간이 Git 저장소 밖"
-$r = Invoke-Native { git apply --check $patch }
-Assert-Step ($r.ExitCode -eq 0) "git apply --check"
-$r = Invoke-Native { git apply $patch }
-Assert-Step ($r.ExitCode -eq 0) "git apply"
+$r = Invoke-Native { git -c core.autocrlf=false apply --check $patch }
+Assert-Step ($r.ExitCode -eq 0) "git apply --check (core.autocrlf=false)"
+$r = Invoke-Native { git -c core.autocrlf=false apply $patch }
+Assert-Step ($r.ExitCode -eq 0) "git apply (core.autocrlf=false)"
+Assert-Step (Test-NoCR (Resolve-Path src\inventory.py).Path) "변형 src/inventory.py LF(CR 0)"
 Assert-Step ((Get-FileHash -Algorithm SHA256 src\inventory.py).Hash -eq $variantSha) "변형 src/inventory.py SHA-256"
 
 # 5. 변형 상태 확인: 종료 코드 1, Ran 17 tests, FAILED (failures=4), 지정 4개만 FAIL, 13개 ok, ERROR 0
