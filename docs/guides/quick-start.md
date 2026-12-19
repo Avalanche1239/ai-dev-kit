@@ -6,6 +6,16 @@
 
 이 문서는 초기 Core 선택 적용과 확인 절차를 안내한다. 원본 파일의 구현은 실제 프로젝트 적용·설치·자동 발견·발동 또는 모든 행동 검증 완료를 뜻하지 않는다. 전체 MVP나 자동 설치 도구가 완성된 상태가 아니며 Codex 전용 발견·제한과 기존 최소 검증 범위는 [Adapter 안내](../../adapters/codex/README.md)를 참조한다.
 
+| 상황 | 가이드 |
+|---|---|
+| 새 프로젝트에 적용 | [신규 프로젝트 적용](apply-new-project.md) |
+| 기존 지침·문서·Skill이 있는 프로젝트, 재적용·수동 업데이트 | [기존 프로젝트 적용](apply-existing-project.md) |
+| 중단·부분 실패, 롤백, 제거 | [복구](recovery.md) |
+| 적용 기록과 작업 저널 양식 | [INSTALLATION](../../core/templates/records/INSTALLATION.md), [JOURNAL](../../core/templates/records/JOURNAL.md) |
+| 실제 평가 실행 | [평가 안내](../../evals/README.md) |
+
+아래 2~10절은 세 가이드에 공통인 흐름의 요약이다. 명령과 상황별 판단은 각 가이드에 있다.
+
 ## 2. 준비 사항
 
 Windows 네이티브·PowerShell·Codex CLI가 최초 실증 기준이다. 실제 OS·셸·Git·Codex 버전과 명령 실행, 대상 경로·권한을 확인한다. 다른 클라이언트·Linux·WSL은 별도 검증 없이 지원을 보장하지 않는다. 공통 Markdown 적용 자체에 평가용 Java·Python을 요구하지 않는다.
@@ -30,7 +40,7 @@ Git 루트·branch·HEAD·staged/unstaged/미추적 변경, 유효 AGENTS·overr
 
 ## 6. 백업과 적용 기록
 
-공유 적용 기록은 [INSTALLATION 원본 양식](../../core/templates/records/INSTALLATION.md), 로컬 작업 기록은 [JOURNAL 원본 양식과 운영 기준](../../core/templates/records/JOURNAL.md)을 사용한다. 기준은 [15단계 §5~7](../planning/15-installation-update-rollback.md)이다. 실제 복구 절차와 신규·기존 프로젝트 전체 적용 가이드는 TASK-022 범위다.
+공유 적용 기록은 [INSTALLATION 원본 양식](../../core/templates/records/INSTALLATION.md), 로컬 작업 기록은 [JOURNAL 원본 양식과 운영 기준](../../core/templates/records/JOURNAL.md)을 사용한다. 기준은 [15단계 §5~7](../planning/15-installation-update-rollback.md)이다. 명령 단위 절차는 [신규 프로젝트 적용](apply-new-project.md) [N5], [N6]과 [기존 프로젝트 적용](apply-existing-project.md) [E3]에 있다.
 
 - 변경 전에 JOURNAL에 operation ID·원본 SHA·대상 초기 상태와 HEAD·승인 범위·파일별 작업·오류와 재개/복구 단계를 기록한다.
 - 기존 관리 파일은 바이트·인코딩·줄바꿈을 보존해 백업하고 실제 읽기·식별 근거를 확인한다. 새 파일은 적용 전 ABSENT로 기록한다. Git HEAD만으로 미커밋·미추적 파일의 복구를 보장하지 않는다.
@@ -81,14 +91,16 @@ Git 루트·branch·HEAD·staged/unstaged/미추적 변경, 유효 AGENTS·overr
 
 새 파일은 적용 후 수정 여부와 참조를 확인하고 승인된 경우에만 제거한다. 기존 병합 파일은 검증된 백업과 3자 비교로 복구 후보를 만든다. 기록·백업 불명확 시 PARTIAL/CONFLICT 또는 UNKNOWN과 원인을 보고한다. reset·clean·전체 덮어쓰기를 기본 복구로 사용하지 않는다.
 
-백업·JOURNAL은 복구 검증 전에 삭제하지 않는다. 로컬 자료가 남은 상태에서 제외 규칙을 지우지 않으며 보존·정리는 별도 승인으로 결정한다. 실제 권한·신뢰 경계는 [16단계 보안 정책](../planning/16-security-permissions.md)을 따른다.
+백업·JOURNAL은 복구 검증 전에 삭제하지 않는다. 로컬 자료가 남은 상태에서 제외 규칙을 지우지 않으며 보존·정리는 별도 승인으로 결정한다. 실제 권한·신뢰 경계는 [16단계 보안 정책](../planning/16-security-permissions.md)을 따른다. 중단 확인, 롤백, 제거의 파일별 절차는 [복구 가이드](recovery.md)를 따른다.
 
 ## 11. 미구현 기능 및 다음 단계
 
 구현된 원본: 네 Skill, 프로젝트 문서·검증 계약·인계·검증 기록 템플릿, INSTALLATION·JOURNAL 원본 템플릿, Java·Python 정식 평가 fixture, EV-01~03 과제와 변형 초기 상태, 외부 테스트와 판정표, 평가 실행 안내와 기록 양식([evals/README.md](../../evals/README.md)).
 
-아직 하지 않은 것: 완전한 신규·기존 수동 적용 및 복구 가이드, 실제 신규·기존 프로젝트 적용, 두 스택 행동 검증, 보안·평가 격리 실증, 실제 EV-01~03 Baseline/Harness 비교, 전체 MVP 검증. 기존 L2 행동 확인 5회(Smoke 2회, VERIFY 3회)의 증거와 UNKNOWN 판정은 그대로 유지하며, 기존 격리 임시 Smoke·VERIFY 자료를 정식 fixture나 전체 검증 완료로 간주하지 않는다.
+신규·기존 수동 적용과 복구 가이드는 문서로 작성했고 합성 프로젝트에서 명령만 확인했다(TASK-022). 실제 프로젝트에 적용해 본 결과가 아니다.
 
-TASK-022의 신규·기존 적용 및 복구 가이드 전체 구현은 이 안내 수정에 포함하지 않는다. 현재 없는 후속 가이드로 연결하거나 전체 하네스가 동작한다고 주장하지 않는다. 기존 RM-01·RM-02의 최소 결합 판정과 과거 평가 UNKNOWN은 Adapter에 설명한 범위로 유지한다.
+아직 하지 않은 것: 실제 신규·기존 프로젝트 적용(TASK-023, TASK-024), 두 스택 행동 검증, 보안·평가 격리 실증, 실제 EV-01~03 Baseline/Harness 비교, 전체 MVP 검증. 기존 L2 행동 확인 5회(Smoke 2회, VERIFY 3회)의 증거와 UNKNOWN 판정은 그대로 유지하며, 기존 격리 임시 Smoke·VERIFY 자료를 정식 fixture나 전체 검증 완료로 간주하지 않는다.
+
+가이드가 있다는 것만으로 전체 하네스가 동작한다고 주장하지 않는다. 기존 RM-01·RM-02의 최소 결합 판정과 과거 평가 UNKNOWN은 Adapter에 설명한 범위로 유지한다.
 
 적용·새 세션 실행·후속 구현은 각각 승인 범위를 확인한다. 이 가이드 작성과 정적 검증만으로 실제 설치·안전성·성능 개선이 검증되지는 않는다.

@@ -50,7 +50,7 @@
 
 ## Manual application
 
-[Quick Start](../../docs/guides/quick-start.md)에 따라 전체 원본 commit 고정 → 대상 탐색 → 파일별 미리보기·승인 → 적용 직전 재확인 → 검증 가능한 백업·변경 전 JOURNAL → 선택 적용 → 파일·새 세션 확인 순서로 진행한다.
+[Quick Start](../../docs/guides/quick-start.md)에 따라 전체 원본 commit 고정 → 대상 탐색 → 파일별 미리보기·승인 → 적용 직전 재확인 → 검증 가능한 백업·변경 전 JOURNAL → 선택 적용 → 파일·새 세션 확인 순서로 진행한다. 명령과 상황별 처리는 [신규 프로젝트 적용](../../docs/guides/apply-new-project.md), [기존 프로젝트 적용](../../docs/guides/apply-existing-project.md), [복구](../../docs/guides/recovery.md) 가이드에 있다. Codex에 특화된 확인은 다음 세 가지다: 시작 경로마다 유효한 `AGENTS.override.md`·`AGENTS.md` 확인, 적용한 진입 지침의 공통 원칙 경로 참조, `.agents/skills/<skill>/SKILL.md` 위치와 같은 이름 Skill 확인.
 
 [INSTALLATION](../../core/templates/records/INSTALLATION.md)과 [JOURNAL](../../core/templates/records/JOURNAL.md) 원본 양식으로 [15단계 적용·복구 계약](../../docs/planning/15-installation-update-rollback.md)의 버전·승인·파일별 상태·소유권·복구 근거를 기록한다. 새 파일은 적용 전 ABSENT, 기존 파일은 실제 바이트 보존 백업을 사용한다. 초기 smoke에도 이 전제를 생략하지 않는다.
 
