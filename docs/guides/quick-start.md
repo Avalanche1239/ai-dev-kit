@@ -2,7 +2,9 @@
 
 ## 1. 현재 지원 범위
 
-현재 원본은 [공통 원칙](../../core/guidelines/principles.md), [배포용 AGENTS](../../adapters/codex/templates/AGENTS.md), [INDEX 템플릿](../../core/templates/project/INDEX.md)을 제공한다. 선택 적용과 확인 절차의 초기 가이드이며 전체 MVP나 자동 설치 도구가 완성된 상태가 아니다. Codex 전용 발견·제한은 [Adapter 안내](../../adapters/codex/README.md)를 참조한다.
+현재 제공하는 원본은 [공통 원칙](../../core/guidelines/principles.md), [배포용 AGENTS](../../adapters/codex/templates/AGENTS.md), 네 핵심 Skill(plan-change·debug-failure·verify-change·review-change), 프로젝트 문서 템플릿 INDEX·REQUIREMENTS·ARCHITECTURE·DECISIONS·DEVELOPMENT·TESTING 및 기록 템플릿 HANDOFF·VERIFICATION이다. 필요한 구성만 선택하고 같은 역할의 기존 문서를 우선 재사용한다. 모든 Skill·템플릿의 일괄 설치나 생성을 강제하지 않는다.
+
+이 문서는 초기 Core 선택 적용과 확인 절차를 안내한다. 원본 파일의 구현은 실제 프로젝트 적용·설치·자동 발견·발동 또는 모든 행동 검증 완료를 뜻하지 않는다. 전체 MVP나 자동 설치 도구가 완성된 상태가 아니며 Codex 전용 발견·제한과 기존 최소 검증 범위는 [Adapter 안내](../../adapters/codex/README.md)를 참조한다.
 
 ## 2. 준비 사항
 
@@ -38,13 +40,17 @@ Git 루트·branch·HEAD·staged/unstaged/미추적 변경, 유효 AGENTS·overr
 
 백업이 없거나 비밀값을 안전하게 보호할 수 없으면 변경을 보류한다. 정식 양식 미구현을 이유로 기록·백업을 생략하지 않는다.
 
-## 7. 핵심 파일 수동 적용
+## 7. 원본 선택 및 수동 적용 후보
 
 | 선택 원본 | 기본 대상 | 적용 방법 |
 |---|---|---|
 | `core/guidelines/principles.md` | `.ai-dev-kit/principles.md` | 고정 버전 복사, 기존 내용 충돌 확인 |
 | `adapters/codex/templates/AGENTS.md` | 유효 `AGENTS.md` | 신규 생성 또는 승인된 최소 병합 |
 | `core/templates/project/INDEX.md` | `docs/INDEX.md` 또는 기존 색인 | 역할이 없을 때만 선택 적용 |
+| `core/skills/<skill>/SKILL.md` | `.agents/skills/<skill>/SKILL.md` | 네 원본 중 필요한 Skill만 선택, 고정 버전·이름 충돌·설치 권한 확인 |
+| `core/templates/project/REQUIREMENTS.md`, `ARCHITECTURE.md`, `DECISIONS.md`, `DEVELOPMENT.md`, `TESTING.md` | `docs/`의 해당 문서 또는 같은 역할의 기존 문서·섹션 | 기존 원본 재사용 우선, 필요할 때만 실제 값으로 작성 |
+| `core/templates/records/HANDOFF.md` | `.ai-dev-kit/local/HANDOFF.md` 또는 기존 인계 위치 | 중단·재개가 필요하고 쓰기가 승인된 경우만 사용 |
+| `core/templates/records/VERIFICATION.md` | `.ai-dev-kit/local/verification/`의 작업별 기록 또는 기존 증거 위치 | 필요한 실제 검사 증거만 기록 |
 | 필요한 로컬 제외 규칙 | 기존 `.gitignore` 등 | `.ai-dev-kit/local/`에 필요한 최소 변경만 승인 후 적용 |
 
 원본의 자체 개발용 루트 AGENTS.md, 설계 문서 전체, `.gitignore`·`.gitattributes` 전체를 대상에 복사하지 않는다. 공유할 공통 원칙·설치 기록까지 제외하도록 `.ai-dev-kit/` 전체를 무시하지 않는다. 제외 규칙은 보안 경계가 아니며 이미 추적 중인 파일에는 소급 적용되지 않는다.
@@ -77,6 +83,8 @@ Git 루트·branch·HEAD·staged/unstaged/미추적 변경, 유효 AGENTS·overr
 
 ## 11. 미구현 기능 및 다음 단계
 
-핵심 Skills 4종, 정식 검증 계약·결과 양식, 설치 기록 원본 양식, 완전한 신규/기존 적용·복구 가이드와 Java/Python fixture·Evals는 아직 구현되지 않았다. 현재 없는 후속 가이드로 연결하거나 전체 하네스가 동작한다고 주장하지 않는다.
+네 Skill과 위 프로젝트 문서·검증 계약·인계·검증 기록의 원본 템플릿은 구현돼 있다. 다음은 여전히 후속 범위다: 정식 INSTALLATION 양식, 완전한 신규·기존 수동 적용 및 복구 가이드, Java/Python 정식 평가 fixture, 외부 평가 기준과 Evals, 전체 설치·발동/비발동·세션 재개·두 스택 행동·컨텍스트 효과·복구·보안·통제 비교 검증. 기존 격리 임시 Smoke·VERIFY 자료를 정식 fixture·전체 검증 완료로 간주하지 않는다.
+
+TASK-021·022의 정식 양식·가이드 전체 구현은 이 안내 수정에 포함하지 않는다. 현재 없는 후속 가이드로 연결하거나 전체 하네스가 동작한다고 주장하지 않는다. 기존 RM-01·RM-02의 최소 결합 판정과 과거 평가 UNKNOWN은 Adapter에 설명한 범위로 유지한다.
 
 적용·새 세션 실행·후속 구현은 각각 승인 범위를 확인한다. 이 가이드 작성과 정적 검증만으로 실제 설치·안전성·성능 개선이 검증되지는 않는다.

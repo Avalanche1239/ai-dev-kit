@@ -4,13 +4,13 @@
 
 공통 정책의 단일 원본은 [공통 개발 원칙](../../core/guidelines/principles.md)이다. 이 Adapter는 Codex의 지침·Skill 발견 경로와 수동 적용 절차를 연결한다. Codex를 대체하는 실행 엔진이나 별도 권한 시스템은 구현하지 않는다.
 
-현재 적용 후보는 공통 원칙, [대상 프로젝트용 AGENTS 템플릿](templates/AGENTS.md), [문서 지도 템플릿](../../core/templates/project/INDEX.md)이다. 파일 구현과 정적 검증을 실제 자동 발견·행동 검증 또는 전체 MVP 완료로 해석하지 않는다.
+현재 제공하는 원본은 공통 원칙, [대상 프로젝트용 AGENTS 템플릿](templates/AGENTS.md), 네 핵심 Skill, 프로젝트 문서 템플릿 INDEX·REQUIREMENTS·ARCHITECTURE·DECISIONS·DEVELOPMENT·TESTING 및 기록 템플릿 HANDOFF·VERIFICATION이다. 필요한 구성만 선택하며 기존 프로젝트 문서가 같은 역할을 충족하면 재사용한다. 파일 구현과 정적 검증을 실제 설치·자동 발견·발동·모든 행동 검증 또는 전체 MVP 완료로 해석하지 않는다.
 
 ## Supported environments
 
 | 환경 | 현재 확인 범위 |
 |---|---|
-| Windows 네이티브·PowerShell·Codex CLI | 최초 실증 기준. 준비 점검에서 CLI 0.162.1의 버전·도움말 실행과 파일 접근을 확인했으나 하네스 행동은 미실증 |
+| Windows 네이티브·PowerShell·Codex CLI | 최초 실증 기준. CLI 0.162.1에서 RM-01 최소 Smoke와 RM-02 verify-change 행동 증거가 있으나 전체 구성의 설치·행동 검증은 미완료 |
 | Desktop·IDE | 추가 호환성 확인 대상. CLI 결과를 그대로 승계하지 않음 |
 | Linux·WSL | 별도 실증 필요. WSL 결과를 Windows 네이티브 결과와 동일시하지 않음 |
 
@@ -23,7 +23,10 @@
 | `core/guidelines/principles.md` | `.ai-dev-kit/principles.md` | 원본 구현, 승인된 버전 선택 후 적용 |
 | `adapters/codex/templates/AGENTS.md` | `AGENTS.md` 또는 유효 기존 지침 | 템플릿 구현, 실제 값 설정 필요 |
 | `core/templates/project/INDEX.md` | `docs/INDEX.md` 또는 기존 문서 색인 | 템플릿 구현, 기존 문서 재사용 우선 |
-| `core/skills/<skill>/` | `.agents/skills/<skill>/` | 향후 적용 경로. 현재 원본 Skills 미구현·설치 불가 |
+| `core/skills/<skill>/SKILL.md` | `.agents/skills/<skill>/SKILL.md` | 네 원본 Skill 구현·정적 검증 완료, 실제 설치는 별도 승인·확인 |
+| `core/templates/project/REQUIREMENTS.md`, `ARCHITECTURE.md`, `DECISIONS.md`, `DEVELOPMENT.md`, `TESTING.md` | `docs/`의 해당 문서 또는 같은 역할의 기존 문서·섹션 | 원본 템플릿 구현, 실제 정보와 경로 설정 후 선택 적용 |
+| `core/templates/records/HANDOFF.md` | `.ai-dev-kit/local/HANDOFF.md` 또는 기존 인계 위치 | 원본 템플릿 구현, 인계가 필요하고 쓰기가 승인된 경우만 사용 |
+| `core/templates/records/VERIFICATION.md` | `.ai-dev-kit/local/verification/`의 작업별 기록 또는 기존 증거 위치 | 원본 템플릿 구현, 필요한 실제 검사 증거만 기록 |
 
 원본 저장소 루트의 자체 개발용 AGENTS.md는 배포하지 않는다. 원본의 Git 정책 파일도 대상에 통째로 복사하지 않는다.
 
@@ -37,9 +40,11 @@
 
 ## Skills integration
 
-[공식 Skills 안내](https://learn.chatgpt.com/docs/build-skills)의 발견·호출 기능과 이 저장소의 구현 상태를 구분한다. `core/skills/`는 향후 배포 원본이며 발견 경로 자체가 아니다. 핵심 네 Skill은 아직 제공되지 않는다. 향후 실제 설치 시 이름 충돌·지원 환경·발동과 비발동을 별도로 확인한다.
+[공식 Skills 안내](https://learn.chatgpt.com/docs/build-skills)의 발견·호출 기능과 이 저장소의 구현 상태를 구분한다. `core/skills/`는 배포 원본이며 자동 발견 경로 자체가 아니다. [plan-change](../../core/skills/plan-change/SKILL.md), [debug-failure](../../core/skills/debug-failure/SKILL.md), [verify-change](../../core/skills/verify-change/SKILL.md), [review-change](../../core/skills/review-change/SKILL.md)의 원본이 제공된다. 대상 기본 설치 후보는 `.agents/skills/<skill>/SKILL.md`이며 승인된 고정 버전과 필요한 구성만 선택한다. 기존 이름 충돌·지원 환경·실제 발견·발동과 비발동은 적용 대상에서 별도로 확인한다.
 
-현재 검증은 기존 프로젝트 계약을 직접 따른다. `verify-change`를 설치했거나 실행했다고 표현하지 않는다. 개인·플러그인 Skills의 존재도 기록하되 기본 설치 과정에서 삭제하거나 전역 설정을 바꾸지 않는다.
+검증은 실제 프로젝트 계약을 따른다. `verify-change`가 설치·사용 가능하면 필요한 경우 활용하고 미설치 상태에서는 계약을 직접 따른다. 원본 파일의 존재만으로 설치·사용했다고 표현하지 않는다. 개인·플러그인 Skills의 존재도 기록하되 기본 설치 과정에서 삭제하거나 전역 설정을 바꾸지 않는다.
+
+기존 RM-01은 두 시작 경로의 최소 Smoke 행동과 별도 비AI 지침 구성 증거를 결합한 최소 범위 VERIFIED다. RM-02는 VERIFY-01~03의 정상·실패/차단·STALE 재검증 행동을 확인한 별도 결합 판정으로 최소 범위 VERIFIED다. 과거 세 VERIFY 평가 종합 UNKNOWN과 플랫폼 발동 이벤트·실제 입력 주입의 미관측은 유지한다. 과거 Smoke의 실제 모델 입력도 직접 확보한 것이 아니다. 이 증거를 현재 안내문의 새 실행 결과나 네 Skill 전체의 설치·발동·행동 검증으로 확대하지 않는다.
 
 ## Manual application
 

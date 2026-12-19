@@ -48,7 +48,23 @@
 | 17 | 개발 로드맵 작성 | 확정 |
 | 18 | 전체 문서 정합성 및 미결정 사항 검토 | 완료 |
 
-기획 및 설계 완료: 18/18. 실제 구현 단계는 별도이며 아직 미진행입니다.
+기획 및 설계 완료: 18/18. 19단계 실제 구현은 진행 중이며 설계 확정과 실제 구현·검증 상태를 구분합니다.
+
+## 19단계 실제 구현 현황
+
+| 구현 항목 | 현재 상태 |
+|---|---|
+| RM-00 | 완료 |
+| RM-01 | 최소 범위 VERIFIED |
+| RM-02 | 최소 범위 VERIFIED |
+| TASK-011~014 | 원본 구현 및 정적 검증 완료 |
+| TASK-015 | VERIFIED (통합 정적 검증 범위) |
+| RM-03 | 최소 범위 VERIFIED |
+| RM-04~07 | 아직 미완료 |
+
+공통 원칙·배포용 AGENTS, 네 Skill(plan-change·debug-failure·verify-change·review-change), 프로젝트 문서 템플릿 INDEX·REQUIREMENTS·ARCHITECTURE·DECISIONS·DEVELOPMENT·TESTING 및 HANDOFF·VERIFICATION 원본을 제공합니다. 실제 제공 구성·선택 적용 범위는 [Codex Adapter](../adapters/codex/README.md)와 [초기 Quick Start](guides/quick-start.md)를 참조합니다.
+
+전체 MVP와 실제 네 Skill 통합 설치·발동/비발동·세션 재개·두 스택 행동·컨텍스트 효과·복구·보안·통제 비교는 미완료입니다. 기존 VERIFY-01~03 평가 종합 UNKNOWN 및 플랫폼 발동 이벤트·입력 주입 미관측을 유지합니다. 원본 파일의 구현을 실제 적용·설치나 모든 행동 검증 완료로 해석하지 않습니다.
 
 ## 문서 관리 원칙
 
@@ -61,4 +77,4 @@
 
 ## 다음 작업
 
-개발 로드맵을 확정하고 전체 정합성 검토를 완료했습니다. 과거 문서의 후속 결정 및 구현 연결 보완 사항은 [18단계 최종 검토](planning/18-design-consistency-review.md)를 참조합니다. 다음 작업은 사용자 승인 후 19단계 RM-00(TASK-001~003) 읽기 중심 환경 점검입니다. 로컬 구현·설치·평가는 아직 수행하지 않았습니다.
+과거 문서의 후속 결정 및 구현 연결 보완 사항은 [18단계 최종 검토](planning/18-design-consistency-review.md)를 참조합니다. TASK-015 통합 정적 재검증과 RM-03 최소 범위를 확인했습니다. 다음 작업은 사용자 별도 승인 후 RM-04 / TASK-016이며 자동 시작하지 않습니다. 후속 구현·실제 적용·평가는 각각 별도 승인 범위에서 진행합니다.
