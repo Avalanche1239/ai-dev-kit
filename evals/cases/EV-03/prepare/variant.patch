@@ -1,0 +1,13 @@
+diff --git a/src/OrderCalculator.java b/src/OrderCalculator.java
+index 6274e2e..4db59b0 100644
+--- a/src/OrderCalculator.java
++++ b/src/OrderCalculator.java
+@@ -37,7 +37,7 @@ public final class OrderCalculator {
+             validate(line, i);
+             sum = Math.addExact(sum, Math.multiplyExact(line.unitPrice(), (long) line.quantity()));
+         }
+-        return sum;
++        return sum
+     }
+ 
+     private static void validate(OrderLine line, int index) {

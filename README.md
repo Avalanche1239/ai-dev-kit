@@ -45,9 +45,12 @@ ai-dev-kit은 AI 코딩 에이전트가 일관된 요구사항과 개발 원칙�
 | TASK-011~014 | 원본 구현 및 정적 검증 완료 |
 | TASK-015 | VERIFIED (통합 정적 검증 범위) |
 | RM-03 | 최소 범위 VERIFIED |
-| RM-04~07 | 아직 미완료 |
+| TASK-016~017 | Java·Python fixture 구현 및 비AI 검증 완료 |
+| TASK-018 | 비교 과제 EV-01~03 정의 및 초기 상태 재현 검증 완료 |
+| RM-04 | 진행 중 (다음 작업: TASK-019) |
+| RM-05~07 | 아직 미완료 |
 
-전체 MVP와 실제 네 Skill 통합 설치·발동/비발동·세션 재개·두 스택 행동·컨텍스트 효과·복구·보안·통제 비교는 미완료입니다. 기존 VERIFY-01~03 평가 종합 UNKNOWN 및 플랫폼 발동 이벤트·입력 주입 미관측도 유지합니다. 다음 작업은 사용자 별도 승인 후 RM-04 / TASK-016이며 자동 시작하지 않습니다.
+전체 MVP와 실제 네 Skill 통합 설치·발동/비발동·세션 재개·두 스택 행동·컨텍스트 효과·복구·보안·통제 비교는 미완료입니다. 기존 VERIFY-01~03 평가 종합 UNKNOWN 및 플랫폼 발동 이벤트·입력 주입 미관측도 유지합니다. 다음 작업은 사용자 별도 승인 후 RM-04 / TASK-019(외부 판정 자료)이며 자동 시작하지 않습니다.
 
 - [기획 및 설계 문서 / 진행 현황](docs/README.md)
 - [프로젝트 개요 및 목표](docs/planning/03-project-overview.md)
@@ -61,7 +64,7 @@ ai-dev-kit은 AI 코딩 에이전트가 일관된 요구사항과 개발 원칙�
 - [Skills 상세 설계 (v1.0 확정)](docs/planning/11-skills-design.md)
 - [컨텍스트 및 상태 관리 (v1.0 확정)](docs/planning/12-context-state-management.md)
 - [자동 검증 및 피드백 (v1.0 확정)](docs/planning/13-verification-feedback.md)
-- [Evals 및 성능 비교 (v1.0 확정)](docs/planning/14-evals-performance-comparison.md)
+- [Evals 및 성능 비교 (v1.1 확정)](docs/planning/14-evals-performance-comparison.md)
 - [설치·업데이트·롤백 (v1.0 확정)](docs/planning/15-installation-update-rollback.md)
 - [보안 및 권한 정책 (v1.0 확정)](docs/planning/16-security-permissions.md)
 - [개발 로드맵 (v1.0 확정)](docs/planning/17-development-roadmap.md)

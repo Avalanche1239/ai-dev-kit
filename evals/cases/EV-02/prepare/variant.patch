@@ -1,0 +1,13 @@
+diff --git a/src/inventory.py b/src/inventory.py
+index c2f3027..3433361 100644
+--- a/src/inventory.py
++++ b/src/inventory.py
+@@ -24,7 +24,7 @@ def aggregate(changes):
+ 
+     totals = {}
+     for product_id, delta in changes:
+-        totals[product_id] = totals.get(product_id, 0) + delta
++        totals[product_id] = delta
+     return totals
+ 
+ 
