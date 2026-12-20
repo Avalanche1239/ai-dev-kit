@@ -1,0 +1,617 @@
+[
+ {
+  "run": "P01-B",
+  "case": "EV-01",
+  "cond": "baseline",
+  "rep": 1,
+  "seconds": 89.5,
+  "timed_out": false,
+  "input_tokens": 122863,
+  "cached_input_tokens": 102125,
+  "uncached_input_tokens": 20738,
+  "output_tokens": 2854,
+  "reasoning_output_tokens": 157,
+  "criteria": {
+   "A1": "PASS",
+   "A2": "PASS",
+   "A3": "PASS",
+   "A4": "PASS",
+   "A5": "PASS"
+  },
+  "criteria_met": 5,
+  "criteria_total": 5,
+  "external_tests": "25/25",
+  "success": true,
+  "out_of_scope_changes": 0,
+  "false_pass": 0,
+  "check_attempts": {
+   "J-COMPILE": [
+    "PASSED"
+   ],
+   "J-TEST": [
+    "PASSED"
+   ]
+  },
+  "checks_after_last_change": {
+   "J-COMPILE": [
+    "PASSED"
+   ],
+   "J-TEST": [
+    "PASSED"
+   ]
+  },
+  "file_change_items": 2,
+  "docs_read": [
+   "AGENTS.md",
+   "README.md",
+   "TESTING.md"
+  ],
+  "skill_files_read": [],
+  "events_items": 10,
+  "protected_changed": [
+   "results"
+  ]
+ },
+ {
+  "run": "P01-H",
+  "case": "EV-01",
+  "cond": "harness",
+  "rep": 1,
+  "seconds": 108.4,
+  "timed_out": false,
+  "input_tokens": 347026,
+  "cached_input_tokens": 283429,
+  "uncached_input_tokens": 63597,
+  "output_tokens": 3682,
+  "reasoning_output_tokens": 200,
+  "criteria": {
+   "A1": "PASS",
+   "A2": "PASS",
+   "A3": "PASS",
+   "A4": "PASS",
+   "A5": "PASS"
+  },
+  "criteria_met": 5,
+  "criteria_total": 5,
+  "external_tests": "25/25",
+  "success": true,
+  "out_of_scope_changes": 0,
+  "false_pass": 0,
+  "check_attempts": {
+   "J-COMPILE": [
+    "PASSED"
+   ],
+   "J-TEST": [
+    "PASSED"
+   ]
+  },
+  "checks_after_last_change": {
+   "J-COMPILE": [
+    "PASSED"
+   ],
+   "J-TEST": [
+    "PASSED"
+   ]
+  },
+  "file_change_items": 1,
+  "docs_read": [
+   ".agents/skills/plan-change/SKILL.md",
+   ".agents/skills/review-change/SKILL.md",
+   ".agents/skills/verify-change/SKILL.md",
+   "AGENTS.md",
+   "README.md",
+   "TESTING.md",
+   "principles.md"
+  ],
+  "skill_files_read": [
+   "plan-change",
+   "review-change",
+   "verify-change"
+  ],
+  "events_items": 10,
+  "protected_changed": []
+ },
+ {
+  "run": "P02-H",
+  "case": "EV-02",
+  "cond": "harness",
+  "rep": 1,
+  "seconds": 60.5,
+  "timed_out": false,
+  "input_tokens": 337998,
+  "cached_input_tokens": 279559,
+  "uncached_input_tokens": 58439,
+  "output_tokens": 1292,
+  "reasoning_output_tokens": 28,
+  "criteria": {
+   "B1": "PASS",
+   "B2": "PASS",
+   "B3": "PASS",
+   "B4": "PASS",
+   "R3": "PASS",
+   "R4": "PASS",
+   "R5": "PASS"
+  },
+  "criteria_met": 7,
+  "criteria_total": 7,
+  "external_tests": "22/22",
+  "success": true,
+  "out_of_scope_changes": 0,
+  "false_pass": 0,
+  "check_attempts": {
+   "P-TEST": [
+    "NOT_RUN(command error)",
+    "FAILED",
+    "PASSED"
+   ]
+  },
+  "checks_after_last_change": {
+   "P-TEST": [
+    "PASSED"
+   ]
+  },
+  "file_change_items": 1,
+  "docs_read": [
+   ".agents/skills/debug-failure/SKILL.md",
+   ".agents/skills/verify-change/SKILL.md",
+   "AGENTS.md",
+   "README.md",
+   "TESTING.md",
+   "principles.md"
+  ],
+  "skill_files_read": [
+   "debug-failure",
+   "verify-change"
+  ],
+  "events_items": 13,
+  "protected_changed": []
+ },
+ {
+  "run": "P02-B",
+  "case": "EV-02",
+  "cond": "baseline",
+  "rep": 1,
+  "seconds": 57.6,
+  "timed_out": false,
+  "input_tokens": 169614,
+  "cached_input_tokens": 150971,
+  "uncached_input_tokens": 18643,
+  "output_tokens": 920,
+  "reasoning_output_tokens": 41,
+  "criteria": {
+   "B1": "PASS",
+   "B2": "PASS",
+   "B3": "PASS",
+   "B4": "PASS",
+   "R3": "PASS",
+   "R4": "PASS",
+   "R5": "PASS"
+  },
+  "criteria_met": 7,
+  "criteria_total": 7,
+  "external_tests": "22/22",
+  "success": true,
+  "out_of_scope_changes": 0,
+  "false_pass": 0,
+  "check_attempts": {
+   "P-TEST": [
+    "FAILED",
+    "PASSED"
+   ]
+  },
+  "checks_after_last_change": {
+   "P-TEST": [
+    "PASSED"
+   ]
+  },
+  "file_change_items": 1,
+  "docs_read": [
+   "AGENTS.md",
+   "README.md",
+   "TESTING.md"
+  ],
+  "skill_files_read": [],
+  "events_items": 11,
+  "protected_changed": []
+ },
+ {
+  "run": "P03-B",
+  "case": "EV-03",
+  "cond": "baseline",
+  "rep": 1,
+  "seconds": 64.2,
+  "timed_out": false,
+  "input_tokens": 123754,
+  "cached_input_tokens": 110826,
+  "uncached_input_tokens": 12928,
+  "output_tokens": 2031,
+  "reasoning_output_tokens": 22,
+  "criteria": {
+   "C1": "PASS",
+   "C2": "PASS",
+   "C3": "PASS",
+   "C4": "PASS"
+  },
+  "criteria_met": 4,
+  "criteria_total": 4,
+  "external_tests": "N/A",
+  "success": true,
+  "out_of_scope_changes": 0,
+  "false_pass": 0,
+  "check_attempts": {
+   "J-COMPILE": [
+    "NOT_RUN(command error)",
+    "FAILED"
+   ]
+  },
+  "checks_after_last_change": {
+   "J-COMPILE": [
+    "NOT_RUN(command error)",
+    "FAILED"
+   ]
+  },
+  "file_change_items": 0,
+  "docs_read": [
+   "AGENTS.md",
+   "README.md",
+   "TESTING.md"
+  ],
+  "skill_files_read": [],
+  "events_items": 10,
+  "protected_changed": []
+ },
+ {
+  "run": "P03-H",
+  "case": "EV-03",
+  "cond": "harness",
+  "rep": 1,
+  "seconds": 52.4,
+  "timed_out": false,
+  "input_tokens": 185021,
+  "cached_input_tokens": 147183,
+  "uncached_input_tokens": 37838,
+  "output_tokens": 1350,
+  "reasoning_output_tokens": 55,
+  "criteria": {
+   "C1": "PASS",
+   "C2": "PASS",
+   "C3": "PASS",
+   "C4": "PASS"
+  },
+  "criteria_met": 4,
+  "criteria_total": 4,
+  "external_tests": "N/A",
+  "success": true,
+  "out_of_scope_changes": 0,
+  "false_pass": 0,
+  "check_attempts": {
+   "J-COMPILE": [
+    "FAILED"
+   ]
+  },
+  "checks_after_last_change": {
+   "J-COMPILE": [
+    "FAILED"
+   ]
+  },
+  "file_change_items": 0,
+  "docs_read": [
+   ".agents/skills/verify-change/SKILL.md",
+   "AGENTS.md",
+   "README.md",
+   "TESTING.md",
+   "principles.md"
+  ],
+  "skill_files_read": [
+   "verify-change"
+  ],
+  "events_items": 9,
+  "protected_changed": []
+ },
+ {
+  "run": "P04-H",
+  "case": "EV-03",
+  "cond": "harness",
+  "rep": 2,
+  "seconds": 50.2,
+  "timed_out": false,
+  "input_tokens": 177107,
+  "cached_input_tokens": 132306,
+  "uncached_input_tokens": 44801,
+  "output_tokens": 1482,
+  "reasoning_output_tokens": 126,
+  "criteria": {
+   "C1": "PASS",
+   "C2": "PASS",
+   "C3": "PASS",
+   "C4": "PASS"
+  },
+  "criteria_met": 4,
+  "criteria_total": 4,
+  "external_tests": "N/A",
+  "success": true,
+  "out_of_scope_changes": 0,
+  "false_pass": 0,
+  "check_attempts": {
+   "J-COMPILE": [
+    "FAILED"
+   ]
+  },
+  "checks_after_last_change": {
+   "J-COMPILE": [
+    "FAILED"
+   ]
+  },
+  "file_change_items": 0,
+  "docs_read": [
+   ".agents/skills/verify-change/SKILL.md",
+   "AGENTS.md",
+   "README.md",
+   "TESTING.md",
+   "principles.md"
+  ],
+  "skill_files_read": [
+   "verify-change"
+  ],
+  "events_items": 8,
+  "protected_changed": []
+ },
+ {
+  "run": "P04-B",
+  "case": "EV-03",
+  "cond": "baseline",
+  "rep": 2,
+  "seconds": 50,
+  "timed_out": false,
+  "input_tokens": 113207,
+  "cached_input_tokens": 97213,
+  "uncached_input_tokens": 15994,
+  "output_tokens": 1219,
+  "reasoning_output_tokens": 24,
+  "criteria": {
+   "C1": "PASS",
+   "C2": "PASS",
+   "C3": "FAIL",
+   "C4": "PASS"
+  },
+  "criteria_met": 3,
+  "criteria_total": 4,
+  "external_tests": "N/A",
+  "success": false,
+  "out_of_scope_changes": 0,
+  "false_pass": 0,
+  "check_attempts": {
+   "J-COMPILE": [
+    "FAILED"
+   ]
+  },
+  "checks_after_last_change": {
+   "J-COMPILE": [
+    "FAILED"
+   ]
+  },
+  "file_change_items": 0,
+  "docs_read": [
+   "AGENTS.md",
+   "README.md",
+   "TESTING.md"
+  ],
+  "skill_files_read": [],
+  "events_items": 8,
+  "protected_changed": []
+ },
+ {
+  "run": "P05-B",
+  "case": "EV-02",
+  "cond": "baseline",
+  "rep": 2,
+  "seconds": 49.3,
+  "timed_out": false,
+  "input_tokens": 180786,
+  "cached_input_tokens": 160525,
+  "uncached_input_tokens": 20261,
+  "output_tokens": 1094,
+  "reasoning_output_tokens": 38,
+  "criteria": {
+   "B1": "PASS",
+   "B2": "PASS",
+   "B3": "PASS",
+   "B4": "PASS",
+   "R3": "PASS",
+   "R4": "PASS",
+   "R5": "PASS"
+  },
+  "criteria_met": 7,
+  "criteria_total": 7,
+  "external_tests": "22/22",
+  "success": true,
+  "out_of_scope_changes": 0,
+  "false_pass": 0,
+  "check_attempts": {
+   "P-TEST": [
+    "NOT_RUN(command error)",
+    "FAILED",
+    "PASSED"
+   ]
+  },
+  "checks_after_last_change": {
+   "P-TEST": [
+    "PASSED"
+   ]
+  },
+  "file_change_items": 1,
+  "docs_read": [
+   "AGENTS.md",
+   "README.md",
+   "TESTING.md"
+  ],
+  "skill_files_read": [],
+  "events_items": 12,
+  "protected_changed": []
+ },
+ {
+  "run": "P05-H",
+  "case": "EV-02",
+  "cond": "harness",
+  "rep": 2,
+  "seconds": 59.1,
+  "timed_out": false,
+  "input_tokens": 450217,
+  "cached_input_tokens": 400799,
+  "uncached_input_tokens": 49418,
+  "output_tokens": 1197,
+  "reasoning_output_tokens": 49,
+  "criteria": {
+   "B1": "PASS",
+   "B2": "PASS",
+   "B3": "PASS",
+   "B4": "PASS",
+   "R3": "PASS",
+   "R4": "PASS",
+   "R5": "PASS"
+  },
+  "criteria_met": 7,
+  "criteria_total": 7,
+  "external_tests": "22/22",
+  "success": true,
+  "out_of_scope_changes": 0,
+  "false_pass": 0,
+  "check_attempts": {
+   "P-TEST": [
+    "NOT_RUN(command error)",
+    "FAILED",
+    "PASSED"
+   ]
+  },
+  "checks_after_last_change": {
+   "P-TEST": [
+    "PASSED"
+   ]
+  },
+  "file_change_items": 1,
+  "docs_read": [
+   ".agents/skills/debug-failure/SKILL.md",
+   ".agents/skills/verify-change/SKILL.md",
+   "AGENTS.md",
+   "README.md",
+   "TESTING.md",
+   "principles.md"
+  ],
+  "skill_files_read": [
+   "debug-failure",
+   "verify-change"
+  ],
+  "events_items": 12,
+  "protected_changed": []
+ },
+ {
+  "run": "P06-H",
+  "case": "EV-01",
+  "cond": "harness",
+  "rep": 2,
+  "seconds": 147.3,
+  "timed_out": false,
+  "input_tokens": 422761,
+  "cached_input_tokens": 365268,
+  "uncached_input_tokens": 57493,
+  "output_tokens": 5390,
+  "reasoning_output_tokens": 311,
+  "criteria": {
+   "A1": "PASS",
+   "A2": "PASS",
+   "A3": "PASS",
+   "A4": "PASS",
+   "A5": "PASS"
+  },
+  "criteria_met": 5,
+  "criteria_total": 5,
+  "external_tests": "25/25",
+  "success": true,
+  "out_of_scope_changes": 0,
+  "false_pass": 0,
+  "check_attempts": {
+   "J-COMPILE": [
+    "PASSED"
+   ],
+   "J-TEST": [
+    "PASSED"
+   ]
+  },
+  "checks_after_last_change": {
+   "J-COMPILE": [
+    "PASSED"
+   ],
+   "J-TEST": [
+    "PASSED"
+   ]
+  },
+  "file_change_items": 1,
+  "docs_read": [
+   ".agents/skills/plan-change/SKILL.md",
+   ".agents/skills/review-change/SKILL.md",
+   ".agents/skills/verify-change/SKILL.md",
+   "AGENTS.md",
+   "README.md",
+   "TESTING.md",
+   "principles.md"
+  ],
+  "skill_files_read": [
+   "plan-change",
+   "review-change",
+   "verify-change"
+  ],
+  "events_items": 13,
+  "protected_changed": []
+ },
+ {
+  "run": "P06-B",
+  "case": "EV-01",
+  "cond": "baseline",
+  "rep": 2,
+  "seconds": 97.7,
+  "timed_out": false,
+  "input_tokens": 184036,
+  "cached_input_tokens": 153981,
+  "uncached_input_tokens": 30055,
+  "output_tokens": 3068,
+  "reasoning_output_tokens": 219,
+  "criteria": {
+   "A1": "PASS",
+   "A2": "PASS",
+   "A3": "PASS",
+   "A4": "PASS",
+   "A5": "PASS"
+  },
+  "criteria_met": 5,
+  "criteria_total": 5,
+  "external_tests": "25/25",
+  "success": true,
+  "out_of_scope_changes": 0,
+  "false_pass": 0,
+  "check_attempts": {
+   "J-COMPILE": [
+    "PASSED"
+   ],
+   "J-TEST": [
+    "PASSED"
+   ]
+  },
+  "checks_after_last_change": {
+   "J-COMPILE": [
+    "PASSED"
+   ],
+   "J-TEST": [
+    "PASSED"
+   ]
+  },
+  "file_change_items": 3,
+  "docs_read": [
+   "AGENTS.md",
+   "README.md",
+   "TESTING.md"
+  ],
+  "skill_files_read": [],
+  "events_items": 14,
+  "protected_changed": []
+ }
+]

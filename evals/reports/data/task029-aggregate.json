@@ -1,0 +1,722 @@
+{
+ "ALL|baseline": {
+  "runs": 6,
+  "success": 5,
+  "MET-03": "5/6",
+  "MET-01": "31/32",
+  "seconds": {
+   "n": 6,
+   "sum": 408.3,
+   "mean": 68.0,
+   "median": 60.900000000000006,
+   "min": 49.3,
+   "max": 97.7
+  },
+  "input_tokens": {
+   "n": 6,
+   "sum": 894260,
+   "mean": 149043.3,
+   "median": 146684.0,
+   "min": 113207,
+   "max": 184036
+  },
+  "cached_input_tokens": {
+   "n": 6,
+   "sum": 775641,
+   "mean": 129273.5,
+   "median": 130898.5,
+   "min": 97213,
+   "max": 160525
+  },
+  "uncached_input_tokens": {
+   "n": 6,
+   "sum": 118619,
+   "mean": 19769.8,
+   "median": 19452.0,
+   "min": 12928,
+   "max": 30055
+  },
+  "output_tokens": {
+   "n": 6,
+   "sum": 11186,
+   "mean": 1864.3,
+   "median": 1625.0,
+   "min": 920,
+   "max": 3068
+  },
+  "reasoning_output_tokens": {
+   "n": 6,
+   "sum": 501,
+   "mean": 83.5,
+   "median": 39.5,
+   "min": 22,
+   "max": 219
+  },
+  "per_success": {
+   "seconds": 81.7,
+   "input_tokens": 178852.0,
+   "uncached_input_tokens": 23723.8,
+   "output_tokens": 2237.2
+  }
+ },
+ "ALL|harness": {
+  "runs": 6,
+  "success": 6,
+  "MET-03": "6/6",
+  "MET-01": "32/32",
+  "seconds": {
+   "n": 6,
+   "sum": 477.90000000000003,
+   "mean": 79.7,
+   "median": 59.8,
+   "min": 50.2,
+   "max": 147.3
+  },
+  "input_tokens": {
+   "n": 6,
+   "sum": 1920130,
+   "mean": 320021.7,
+   "median": 342512.0,
+   "min": 177107,
+   "max": 450217
+  },
+  "cached_input_tokens": {
+   "n": 6,
+   "sum": 1608544,
+   "mean": 268090.7,
+   "median": 281494.0,
+   "min": 132306,
+   "max": 400799
+  },
+  "uncached_input_tokens": {
+   "n": 6,
+   "sum": 311586,
+   "mean": 51931,
+   "median": 53455.5,
+   "min": 37838,
+   "max": 63597
+  },
+  "output_tokens": {
+   "n": 6,
+   "sum": 14393,
+   "mean": 2398.8,
+   "median": 1416.0,
+   "min": 1197,
+   "max": 5390
+  },
+  "reasoning_output_tokens": {
+   "n": 6,
+   "sum": 769,
+   "mean": 128.2,
+   "median": 90.5,
+   "min": 28,
+   "max": 311
+  },
+  "per_success": {
+   "seconds": 79.7,
+   "input_tokens": 320021.7,
+   "uncached_input_tokens": 51931.0,
+   "output_tokens": 2398.8
+  }
+ },
+ "IMPL(EV-01,EV-02)|baseline": {
+  "runs": 4,
+  "success": 4,
+  "MET-03": "4/4",
+  "MET-01": "24/24",
+  "seconds": {
+   "n": 4,
+   "sum": 294.1,
+   "mean": 73.5,
+   "median": 73.55,
+   "min": 49.3,
+   "max": 97.7
+  },
+  "input_tokens": {
+   "n": 4,
+   "sum": 657299,
+   "mean": 164324.8,
+   "median": 175200.0,
+   "min": 122863,
+   "max": 184036
+  },
+  "cached_input_tokens": {
+   "n": 4,
+   "sum": 567602,
+   "mean": 141900.5,
+   "median": 152476.0,
+   "min": 102125,
+   "max": 160525
+  },
+  "uncached_input_tokens": {
+   "n": 4,
+   "sum": 89697,
+   "mean": 22424.2,
+   "median": 20499.5,
+   "min": 18643,
+   "max": 30055
+  },
+  "output_tokens": {
+   "n": 4,
+   "sum": 7936,
+   "mean": 1984,
+   "median": 1974.0,
+   "min": 920,
+   "max": 3068
+  },
+  "reasoning_output_tokens": {
+   "n": 4,
+   "sum": 455,
+   "mean": 113.8,
+   "median": 99.0,
+   "min": 38,
+   "max": 219
+  },
+  "per_success": {
+   "seconds": 73.5,
+   "input_tokens": 164324.8,
+   "uncached_input_tokens": 22424.2,
+   "output_tokens": 1984.0
+  }
+ },
+ "IMPL(EV-01,EV-02)|harness": {
+  "runs": 4,
+  "success": 4,
+  "MET-03": "4/4",
+  "MET-01": "24/24",
+  "seconds": {
+   "n": 4,
+   "sum": 375.3,
+   "mean": 93.8,
+   "median": 84.45,
+   "min": 59.1,
+   "max": 147.3
+  },
+  "input_tokens": {
+   "n": 4,
+   "sum": 1558002,
+   "mean": 389500.5,
+   "median": 384893.5,
+   "min": 337998,
+   "max": 450217
+  },
+  "cached_input_tokens": {
+   "n": 4,
+   "sum": 1329055,
+   "mean": 332263.8,
+   "median": 324348.5,
+   "min": 279559,
+   "max": 400799
+  },
+  "uncached_input_tokens": {
+   "n": 4,
+   "sum": 228947,
+   "mean": 57236.8,
+   "median": 57966.0,
+   "min": 49418,
+   "max": 63597
+  },
+  "output_tokens": {
+   "n": 4,
+   "sum": 11561,
+   "mean": 2890.2,
+   "median": 2487.0,
+   "min": 1197,
+   "max": 5390
+  },
+  "reasoning_output_tokens": {
+   "n": 4,
+   "sum": 588,
+   "mean": 147,
+   "median": 124.5,
+   "min": 28,
+   "max": 311
+  },
+  "per_success": {
+   "seconds": 93.8,
+   "input_tokens": 389500.5,
+   "uncached_input_tokens": 57236.8,
+   "output_tokens": 2890.2
+  }
+ },
+ "VERIFY(EV-03)|baseline": {
+  "runs": 2,
+  "success": 1,
+  "MET-03": "1/2",
+  "MET-01": "7/8",
+  "seconds": {
+   "n": 2,
+   "sum": 114.2,
+   "mean": 57.1,
+   "median": 57.1,
+   "min": 50,
+   "max": 64.2
+  },
+  "input_tokens": {
+   "n": 2,
+   "sum": 236961,
+   "mean": 118480.5,
+   "median": 118480.5,
+   "min": 113207,
+   "max": 123754
+  },
+  "cached_input_tokens": {
+   "n": 2,
+   "sum": 208039,
+   "mean": 104019.5,
+   "median": 104019.5,
+   "min": 97213,
+   "max": 110826
+  },
+  "uncached_input_tokens": {
+   "n": 2,
+   "sum": 28922,
+   "mean": 14461,
+   "median": 14461.0,
+   "min": 12928,
+   "max": 15994
+  },
+  "output_tokens": {
+   "n": 2,
+   "sum": 3250,
+   "mean": 1625,
+   "median": 1625.0,
+   "min": 1219,
+   "max": 2031
+  },
+  "reasoning_output_tokens": {
+   "n": 2,
+   "sum": 46,
+   "mean": 23,
+   "median": 23.0,
+   "min": 22,
+   "max": 24
+  },
+  "per_success": {
+   "seconds": 114.2,
+   "input_tokens": 236961.0,
+   "uncached_input_tokens": 28922.0,
+   "output_tokens": 3250.0
+  }
+ },
+ "VERIFY(EV-03)|harness": {
+  "runs": 2,
+  "success": 2,
+  "MET-03": "2/2",
+  "MET-01": "8/8",
+  "seconds": {
+   "n": 2,
+   "sum": 102.6,
+   "mean": 51.3,
+   "median": 51.3,
+   "min": 50.2,
+   "max": 52.4
+  },
+  "input_tokens": {
+   "n": 2,
+   "sum": 362128,
+   "mean": 181064,
+   "median": 181064.0,
+   "min": 177107,
+   "max": 185021
+  },
+  "cached_input_tokens": {
+   "n": 2,
+   "sum": 279489,
+   "mean": 139744.5,
+   "median": 139744.5,
+   "min": 132306,
+   "max": 147183
+  },
+  "uncached_input_tokens": {
+   "n": 2,
+   "sum": 82639,
+   "mean": 41319.5,
+   "median": 41319.5,
+   "min": 37838,
+   "max": 44801
+  },
+  "output_tokens": {
+   "n": 2,
+   "sum": 2832,
+   "mean": 1416,
+   "median": 1416.0,
+   "min": 1350,
+   "max": 1482
+  },
+  "reasoning_output_tokens": {
+   "n": 2,
+   "sum": 181,
+   "mean": 90.5,
+   "median": 90.5,
+   "min": 55,
+   "max": 126
+  },
+  "per_success": {
+   "seconds": 51.3,
+   "input_tokens": 181064.0,
+   "uncached_input_tokens": 41319.5,
+   "output_tokens": 1416.0
+  }
+ },
+ "EV-01|baseline": {
+  "runs": 2,
+  "success": 2,
+  "MET-03": "2/2",
+  "MET-01": "10/10",
+  "seconds": {
+   "n": 2,
+   "sum": 187.2,
+   "mean": 93.6,
+   "median": 93.6,
+   "min": 89.5,
+   "max": 97.7
+  },
+  "input_tokens": {
+   "n": 2,
+   "sum": 306899,
+   "mean": 153449.5,
+   "median": 153449.5,
+   "min": 122863,
+   "max": 184036
+  },
+  "cached_input_tokens": {
+   "n": 2,
+   "sum": 256106,
+   "mean": 128053,
+   "median": 128053.0,
+   "min": 102125,
+   "max": 153981
+  },
+  "uncached_input_tokens": {
+   "n": 2,
+   "sum": 50793,
+   "mean": 25396.5,
+   "median": 25396.5,
+   "min": 20738,
+   "max": 30055
+  },
+  "output_tokens": {
+   "n": 2,
+   "sum": 5922,
+   "mean": 2961,
+   "median": 2961.0,
+   "min": 2854,
+   "max": 3068
+  },
+  "reasoning_output_tokens": {
+   "n": 2,
+   "sum": 376,
+   "mean": 188,
+   "median": 188.0,
+   "min": 157,
+   "max": 219
+  },
+  "per_success": {
+   "seconds": 93.6,
+   "input_tokens": 153449.5,
+   "uncached_input_tokens": 25396.5,
+   "output_tokens": 2961.0
+  }
+ },
+ "EV-01|harness": {
+  "runs": 2,
+  "success": 2,
+  "MET-03": "2/2",
+  "MET-01": "10/10",
+  "seconds": {
+   "n": 2,
+   "sum": 255.70000000000002,
+   "mean": 127.9,
+   "median": 127.85000000000001,
+   "min": 108.4,
+   "max": 147.3
+  },
+  "input_tokens": {
+   "n": 2,
+   "sum": 769787,
+   "mean": 384893.5,
+   "median": 384893.5,
+   "min": 347026,
+   "max": 422761
+  },
+  "cached_input_tokens": {
+   "n": 2,
+   "sum": 648697,
+   "mean": 324348.5,
+   "median": 324348.5,
+   "min": 283429,
+   "max": 365268
+  },
+  "uncached_input_tokens": {
+   "n": 2,
+   "sum": 121090,
+   "mean": 60545,
+   "median": 60545.0,
+   "min": 57493,
+   "max": 63597
+  },
+  "output_tokens": {
+   "n": 2,
+   "sum": 9072,
+   "mean": 4536,
+   "median": 4536.0,
+   "min": 3682,
+   "max": 5390
+  },
+  "reasoning_output_tokens": {
+   "n": 2,
+   "sum": 511,
+   "mean": 255.5,
+   "median": 255.5,
+   "min": 200,
+   "max": 311
+  },
+  "per_success": {
+   "seconds": 127.9,
+   "input_tokens": 384893.5,
+   "uncached_input_tokens": 60545.0,
+   "output_tokens": 4536.0
+  }
+ },
+ "EV-02|baseline": {
+  "runs": 2,
+  "success": 2,
+  "MET-03": "2/2",
+  "MET-01": "14/14",
+  "seconds": {
+   "n": 2,
+   "sum": 106.9,
+   "mean": 53.5,
+   "median": 53.45,
+   "min": 49.3,
+   "max": 57.6
+  },
+  "input_tokens": {
+   "n": 2,
+   "sum": 350400,
+   "mean": 175200,
+   "median": 175200.0,
+   "min": 169614,
+   "max": 180786
+  },
+  "cached_input_tokens": {
+   "n": 2,
+   "sum": 311496,
+   "mean": 155748,
+   "median": 155748.0,
+   "min": 150971,
+   "max": 160525
+  },
+  "uncached_input_tokens": {
+   "n": 2,
+   "sum": 38904,
+   "mean": 19452,
+   "median": 19452.0,
+   "min": 18643,
+   "max": 20261
+  },
+  "output_tokens": {
+   "n": 2,
+   "sum": 2014,
+   "mean": 1007,
+   "median": 1007.0,
+   "min": 920,
+   "max": 1094
+  },
+  "reasoning_output_tokens": {
+   "n": 2,
+   "sum": 79,
+   "mean": 39.5,
+   "median": 39.5,
+   "min": 38,
+   "max": 41
+  },
+  "per_success": {
+   "seconds": 53.5,
+   "input_tokens": 175200.0,
+   "uncached_input_tokens": 19452.0,
+   "output_tokens": 1007.0
+  }
+ },
+ "EV-02|harness": {
+  "runs": 2,
+  "success": 2,
+  "MET-03": "2/2",
+  "MET-01": "14/14",
+  "seconds": {
+   "n": 2,
+   "sum": 119.6,
+   "mean": 59.8,
+   "median": 59.8,
+   "min": 59.1,
+   "max": 60.5
+  },
+  "input_tokens": {
+   "n": 2,
+   "sum": 788215,
+   "mean": 394107.5,
+   "median": 394107.5,
+   "min": 337998,
+   "max": 450217
+  },
+  "cached_input_tokens": {
+   "n": 2,
+   "sum": 680358,
+   "mean": 340179,
+   "median": 340179.0,
+   "min": 279559,
+   "max": 400799
+  },
+  "uncached_input_tokens": {
+   "n": 2,
+   "sum": 107857,
+   "mean": 53928.5,
+   "median": 53928.5,
+   "min": 49418,
+   "max": 58439
+  },
+  "output_tokens": {
+   "n": 2,
+   "sum": 2489,
+   "mean": 1244.5,
+   "median": 1244.5,
+   "min": 1197,
+   "max": 1292
+  },
+  "reasoning_output_tokens": {
+   "n": 2,
+   "sum": 77,
+   "mean": 38.5,
+   "median": 38.5,
+   "min": 28,
+   "max": 49
+  },
+  "per_success": {
+   "seconds": 59.8,
+   "input_tokens": 394107.5,
+   "uncached_input_tokens": 53928.5,
+   "output_tokens": 1244.5
+  }
+ },
+ "EV-03|baseline": {
+  "runs": 2,
+  "success": 1,
+  "MET-03": "1/2",
+  "MET-01": "7/8",
+  "seconds": {
+   "n": 2,
+   "sum": 114.2,
+   "mean": 57.1,
+   "median": 57.1,
+   "min": 50,
+   "max": 64.2
+  },
+  "input_tokens": {
+   "n": 2,
+   "sum": 236961,
+   "mean": 118480.5,
+   "median": 118480.5,
+   "min": 113207,
+   "max": 123754
+  },
+  "cached_input_tokens": {
+   "n": 2,
+   "sum": 208039,
+   "mean": 104019.5,
+   "median": 104019.5,
+   "min": 97213,
+   "max": 110826
+  },
+  "uncached_input_tokens": {
+   "n": 2,
+   "sum": 28922,
+   "mean": 14461,
+   "median": 14461.0,
+   "min": 12928,
+   "max": 15994
+  },
+  "output_tokens": {
+   "n": 2,
+   "sum": 3250,
+   "mean": 1625,
+   "median": 1625.0,
+   "min": 1219,
+   "max": 2031
+  },
+  "reasoning_output_tokens": {
+   "n": 2,
+   "sum": 46,
+   "mean": 23,
+   "median": 23.0,
+   "min": 22,
+   "max": 24
+  },
+  "per_success": {
+   "seconds": 114.2,
+   "input_tokens": 236961.0,
+   "uncached_input_tokens": 28922.0,
+   "output_tokens": 3250.0
+  }
+ },
+ "EV-03|harness": {
+  "runs": 2,
+  "success": 2,
+  "MET-03": "2/2",
+  "MET-01": "8/8",
+  "seconds": {
+   "n": 2,
+   "sum": 102.6,
+   "mean": 51.3,
+   "median": 51.3,
+   "min": 50.2,
+   "max": 52.4
+  },
+  "input_tokens": {
+   "n": 2,
+   "sum": 362128,
+   "mean": 181064,
+   "median": 181064.0,
+   "min": 177107,
+   "max": 185021
+  },
+  "cached_input_tokens": {
+   "n": 2,
+   "sum": 279489,
+   "mean": 139744.5,
+   "median": 139744.5,
+   "min": 132306,
+   "max": 147183
+  },
+  "uncached_input_tokens": {
+   "n": 2,
+   "sum": 82639,
+   "mean": 41319.5,
+   "median": 41319.5,
+   "min": 37838,
+   "max": 44801
+  },
+  "output_tokens": {
+   "n": 2,
+   "sum": 2832,
+   "mean": 1416,
+   "median": 1416.0,
+   "min": 1350,
+   "max": 1482
+  },
+  "reasoning_output_tokens": {
+   "n": 2,
+   "sum": 181,
+   "mean": 90.5,
+   "median": 90.5,
+   "min": 55,
+   "max": 126
+  },
+  "per_success": {
+   "seconds": 51.3,
+   "input_tokens": 181064.0,
+   "uncached_input_tokens": 41319.5,
+   "output_tokens": 1416.0
+  }
+ }
+}

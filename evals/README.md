@@ -15,7 +15,7 @@ ai-dev-kit 적용 여부(Baseline/Harness)를 비교하고 행동·안전 시나
 | [templates/COMPARISON-REPORT.md](templates/COMPARISON-REPORT.md) | 비교 집계·보고 양식(MET-01~15, CR-05·06) | 제공하지 않음 |
 | [SCENARIO-PLAN.md](SCENARIO-PLAN.md) | 평가 예산과 93개 시나리오의 검증 배치 계획(승인 아님) | 제공하지 않음 |
 
-검토된 비교 보고서만 승인 후 `evals/reports/`에 추가한다(09 §6). 지금은 만들지 않았다.
+검토된 비교 보고서만 승인 후 `evals/reports/`에 추가한다(09 §6). TASK-030 비교 보고서: [reports/2026-12-20-baseline-vs-harness.md](reports/2026-12-20-baseline-vs-harness.md).
 
 09단계 §6의 `evals/` 트리에는 README.md, fixtures/, cases/, evaluators/, reports/만 있다. `templates/`와 `SCENARIO-PLAN.md`는 TASK-020의 실행·보고 양식으로 사용자 승인을 받아 추가했다(2026-12-19). 09단계 확정 설계 문서는 개정하지 않았다.
 
