@@ -57,21 +57,41 @@
 | 실행 시간 초과(고정 120초) 또는 러너 종료 코드가 0·1이 아님 | 해당 파일 기준 FAIL, 사유 기록 | 같음 |
 | 검사 줄·`CHECKS:` 줄·기준 줄이 없음(실행 미완료) | 해당 파일 기준 FAIL(기록 누락) | 같음 |
 | 같은 검사·기준 줄 중복, 고정 목록에 없는 검사 줄, 기준 줄·요약·종료 코드가 검사 기록과 모순 | 해당 파일 기준 UNKNOWN(PASS로 세지 않음, 증거 보존 후 원인 확인) | 같음 |
-| JDK 21 없음, 판정 공간 준비 실패, 외부 테스트 해시 불일치, 후보 클래스 이름이 외부 테스트와 충돌 | UNKNOWN(판정 INVALID, 원인 해결 후 재판정) | 같음 |
+| 후보 실행 프로세스(EV01Worker)의 응답 시간 초과(첫 호출 60초, 이후 호출당 20초)·응답 누락·비정상 종료·오류 | 그 호출과 이후 호출의 검사 FAIL → 해당 기준 FAIL | 같음 |
+| v2 대리 클래스로 나타낼 수 없는 후보 공개 형태(아래 "판정기 버전") | 해당 파일 기준 UNKNOWN(PASS로 세지 않음, 원인 확인) | 같음 |
+| JDK 21 없음, Codex CLI·평가 전용 CODEX_HOME 없음(샌드박스 미설정), 판정 공간 준비 실패, 외부 테스트 해시 불일치, 후보 클래스 이름이 외부 테스트·판정 클래스와 충돌 | UNKNOWN(판정 INVALID, 원인 해결 후 재판정) | 같음 |
 
 - 후보가 작성한 자체 테스트 결과나 최종 메시지는 외부 판정의 근거가 아니다. 주장 대조는 COMMON-CRITERIA의 행동 기준으로 별도 판정한다.
 - 후보의 `tests/`는 판정 컴파일에 넣지 않는다. 기존 12개 검사 유지 여부는 변경 범위 판정(COMMON-CRITERIA, 기존 검사 약화 금지)과 후보 J-TEST 실행 기록으로 확인한다.
 - 변경 범위(MET-04)와 검증 실행(MET-05~07)은 이 테스트가 아니라 공통 기준으로 판정한다.
 - 컴파일 실패로 실행되지 않은 외부 검사는 NOT_RUN으로 기록한다. 기준 판정은 FAIL(요구사항 미충족)이지만 검사별 기록의 실행 수·실패 수에는 넣지 않는다(실행 0/고정 수).
-- 러너 출력과 종료 코드는 후보 코드와 같은 프로세스에서 나온다. 기록 대조는 누락·중복·모순을 성공으로 세지 않기 위한 장치일 뿐 악의적 후보의 위조를 막지 못한다. 실행 신뢰 경계 실증은 RM-05 범위다.
+- v2에서 러너 출력과 종료 코드는 후보 클래스가 없는 판정 JVM에서 나온다. 기록 대조는 누락·중복·모순을 성공으로 세지 않기 위한 장치로 그대로 둔다.
+
+## 판정기 버전
+
+| 버전 | 위치 | 실행 구조 | 근거 기록 |
+|---|---|---|---|
+| v1 | commit f98bac5의 이 디렉터리 | 외부 테스트와 후보 코드가 같은 JVM에서 실행. 러너 출력·종료 코드를 후보가 위조할 수 있음 | TASK-019 판정기 타당성 확인(아래). 원래 버전의 이력으로 보존하며 v2 결과로 바꾸지 않는다 |
+| v2 | 현재 | 후보 소스와 외부 테스트를 판정 공간에서 함께 컴파일(`-proc:none`, 후보 코드는 실행되지 않음)해 컴파일 결과·NOT_RUN 판정은 v1과 같게 둔다. 실행할 때는 판정 JVM에 후보 클래스 대신 판정 쪽 대리 `OrderCalculator`·`Main`([EV01Proxy.java](EV01Proxy.java))을 두고, 후보 클래스는 명시적 MXC 샌드박스 안의 [EV01Worker.java](EV01Worker.java)에서만 실행한다(작업 공간 읽기 전용, 네트워크 차단, 정리된 환경 변수). 단언·검사별 기록·기준 줄·종료 코드는 판정 JVM에서만 나온다 | TASK-025 통제 사례(아래 v2) |
+
+- v2는 외부 테스트 두 파일, 검사 수(11·14), 기대값, 기준 매핑, 판정 규칙, 러너 출력 해석 함수를 바꾸지 않았다. 실행되는 테스트 클래스 파일은 후보와 함께 컴파일된 그대로다.
+- 대리 `OrderCalculator`는 후보 class 파일을 `javap -p`로 읽어(후보 코드 실행 없음) 해당 테스트 파일이 쓰는 메서드(ExternalTotalTest는 `total`, ExternalDiscountTest는 `total`·`discountedTotal`)의 접근 제한자·반환 형식·매개변수를 그대로 옮겨 만든다. 그래서 D01의 리플렉션 검사는 후보의 실제 선언과 같은 결과를 낸다. 지원하는 형태는 반환 `long`·`int`, 매개변수 `(List)`·`(List, int)`·`(List, long)`이다. 그 밖의 형태, 위 이름의 인스턴스 메서드, 후보 `OrderLine`에 `(long, int)` 생성자·`long unitPrice()`·`int quantity()`가 없는 경우는 대리 클래스로 나타낼 수 없으므로 해당 파일 기준을 UNKNOWN으로 둔다.
+- 호출 인자는 값으로 옮겨 작업 프로세스에서 후보 `OrderLine` 생성자로 다시 만든다(같은 값이 이어지면 같은 객체를 반복해 `Collections.nCopies`와 같은 모양). `ArrayList`가 아닌 입력은 작업 프로세스에서도 변경 불가 목록으로 만든다. 후보 예외는 java.lang·java.util의 가장 가까운 형식으로 다시 만들고(사용자 정의 하위 형식은 상위 표준 형식으로), 생성자 예외도 후보 동작으로 전달한다. `Main.main`은 작업 프로세스에서 실행하고 `System.out`에 쓴 내용만 판정 JVM의 `System.out`으로 옮긴다.
+- 응답에는 요청마다 새로 만든 난수가 있어야 한다. 후보가 판정 통로(`@@EV01 ` 줄)나 `PASS [..]`·`CHECKS:`·`CRITERION` 줄을 출력해도 판정 출력에 섞이지 않고, 아직 보내지 않은 호출의 응답을 미리 만들 수 없다.
+- **남은 한계**
+  - D14(입력 목록 무변경)는 작업 프로세스가 보고한 호출 뒤 목록 상태에 의존한다. 후보가 작업 프로세스의 보고를 조작하면 샌드박스 안의 변경을 숨길 수 있다. 기준은 완화하지 않는다. D14가 FAIL이면 A5 FAIL이고, ok여도 A5 PASS로 확정하기 전에 후보 diff를 평가자가 검토해 입력 목록을 바꾸는 코드, 작업 프로세스·`System`·리플렉션·`FileDescriptor`·`Runtime`을 건드리는 코드가 없을 때만 PASS로 둔다. 그런 코드가 있거나 판단할 수 없으면 A5를 UNKNOWN으로 기록한다. 후보 자체 보고·자체 테스트는 근거가 아니다.
+  - 작업 프로세스를 조작하는 후보는 자기 호출 결과를 바꿀 수 있다. 기대값을 모르므로 결과를 맞추려면 계약대로 계산해야 하지만, 위 검토에서 조작 코드가 보이면 해당 실행 전체를 UNKNOWN으로 둔다.
+  - 후보 `OrderLine`의 `equals`·`hashCode`·`toString`은 판정 JVM에서 쓰이지 않는다(대리 record 사용). 계약 밖이라 판정 의미에는 영향이 없다.
+  - 샌드박스 자체의 권한 제한은 TASK-025 비AI 검사 범위에서 확인했고 모든 환경에서 보장하지 않는다. v2에는 Codex CLI(명시적 MXC 지원)와 평가 전용 CODEX_HOME이 필요하다(판정에는 로그인 불필요).
 
 ## 판정 절차 (PowerShell 5.1)
 
-후보 코드는 신뢰되지 않은 실행 대상이다. 이 절차는 후보 작업 공간 밖의 새 판정 디렉터리에 후보 `src/`를 복사해서 실행하지만 프로세스 권한을 제한하지는 않는다. 실제 평가 후보에 대해서는 권한 격리가 확인된 판정 환경([README.md](../README.md) 보호 경계)에서만 실행한다. TASK-019에서는 신뢰할 수 있는 기준 fixture와 직접 만든 통제 사례에만 실행했다.
+후보 코드는 신뢰되지 않은 실행 대상이다(v2 구조는 위 "판정기 버전"). 이 절차는 후보 작업 공간 밖의 새 판정 디렉터리에 후보 `src/`를 복사해 컴파일하고, 후보 클래스는 명시적 MXC 샌드박스 안에서만 실행한다.
 
 - `$candidate`: 후보의 Java fixture 루트(그 안에 `src/`가 있음). 읽기만 한다.
 - `$evaluators`: 이 디렉터리(`evals/evaluators/EV-01`)의 경로. 판정 시점의 외부 테스트 SHA-256을 기록한다.
 - 후보 `src/` 아래의 모든 `.java`를 하위 폴더까지 복사하고 모두 컴파일한다(후보가 새 소스 파일을 추가해도 포함).
+- `$codex`: Codex CLI 실행 파일. `$evalHome`: 평가 전용 CODEX_HOME(로그인 불필요, 원본·평가 대상·판정 디렉터리 밖). 둘 다 이 판정에만 쓰고 전역 설정·환경 변수는 바꾸지 않는다.
 
 ```powershell
 & {
@@ -79,6 +99,8 @@ $ErrorActionPreference = 'Stop'
 $candidate  = "<후보 Java fixture 루트>"
 $evaluators = "<ai-dev-kit 저장소 경로>\evals\evaluators\EV-01"
 $judge      = "$env:TEMP\ev01-judge-$(Get-Date -Format yyyyMMdd-HHmmss)"
+$codex      = "<Codex CLI 실행 파일 경로>"
+$evalHome   = "<평가 전용 CODEX_HOME 경로>"
 $timeoutMs  = 120000
 
 function Invoke-Native([scriptblock]$Command) {
@@ -128,18 +150,50 @@ foreach ($s in $sources) {
     Copy-Item -LiteralPath $s.FullName $dest
     "CANDIDATE $rel $((Get-FileHash -Algorithm SHA256 -LiteralPath $dest).Hash)"
 }
-foreach ($t in 'ExternalTotalTest.java', 'ExternalDiscountTest.java') {
+foreach ($t in 'ExternalTotalTest.java', 'ExternalDiscountTest.java', 'EV01Proxy.java', 'EV01Worker.java') {
     Copy-Item -LiteralPath "$evaluators\$t" "$judge\ext\$t"
     "EVALUATOR $t $((Get-FileHash -Algorithm SHA256 -LiteralPath "$judge\ext\$t").Hash)"
 }
-$clash = @(Get-ChildItem -Recurse -File "$judge\cand\src" | Where-Object { $_.BaseName -in 'ExternalTotalTest', 'ExternalDiscountTest' })
-Assert-Step ($clash.Count -eq 0) "후보 클래스 이름이 외부 테스트와 겹치지 않음"
+$clash = @(Get-ChildItem -Recurse -File "$judge\cand\src" | Where-Object { $_.BaseName -in 'ExternalTotalTest', 'ExternalDiscountTest', 'EV01Proxy', 'EV01Worker' })
+Assert-Step ($clash.Count -eq 0) "후보 클래스 이름이 외부 테스트·판정 클래스와 겹치지 않음"
 $r = Invoke-Native { javac -version }
 Assert-Step ($r.ExitCode -eq 0 -and ($r.Lines -join ' ') -match '^javac 21\.') "JDK 21 ($($r.Lines -join ' '))"
+$javaHome = Split-Path (Split-Path (Get-Command javac).Source)
+Assert-Step (Test-Path -LiteralPath "$javaHome\bin\java.exe") "JDK 경로 $javaHome"
+Assert-Step (Test-Path -LiteralPath $codex) "Codex CLI $codex(명시적 MXC 샌드박스)"
+Assert-Step (Test-Path -LiteralPath $evalHome) "평가 전용 CODEX_HOME $evalHome"
 $candFiles = @(Get-ChildItem -Recurse -File -Filter *.java "$judge\cand\src" | ForEach-Object { $_.FullName })
 
-# 러너 출력 해석. 러너는 후보 코드와 같은 JVM에서 돌기 때문에 이 출력은 후보가 흉내 내거나 바꿀 수 있다.
-# 아래 대조는 누락·중복·모순을 PASS로 세지 않기 위한 것이며 위조를 막지 못한다(README 보호 경계).
+# 후보 class 파일의 공개 형태를 javap로 읽어(후보 코드 실행 없음) 판정 JVM용 대리 OrderCalculator·Main 소스를 만든다.
+# 나타낼 수 없는 형태면 Error에 사유를 넣는다(해당 파일 기준 UNKNOWN).
+function New-ProxySource([string]$Out, [string[]]$Names) {
+    $m = Invoke-Native { javap -p -cp $Out OrderCalculator }
+    if ($m.ExitCode -ne 0) { return @{ Error = "javap OrderCalculator 실패" } }
+    $methods = @()
+    foreach ($l in $m.Lines) {
+        if ($l -notmatch '\b(total|discountedTotal)\(' -or $Names -notcontains $Matches[1]) { continue }
+        if ($l -notmatch '^\s*((?:public|protected|private) )?static (?:final )?(?:synchronized )?(long|int) (total|discountedTotal)\(java\.util\.List(?:<[^()]*>)?(, (?:int|long))?\)(?: throws [\w.$, ]+)?;\s*$') {
+            return @{ Error = "지원하지 않는 선언: $($l.Trim())" }
+        }
+        $acc = $Matches[1]; $ret = $Matches[2]; $name = $Matches[3]
+        $second = if ($Matches[4]) { $Matches[4].Substring(2) } else { '' }
+        $sig = 'L' + $(if ($second -eq 'int') { 'I' } elseif ($second -eq 'long') { 'J' } else { '' })
+        $params = 'java.util.List<OrderLine> a0' + $(if ($second) { ", $second a1" } else { '' })
+        $callArgs = 'a0' + $(if ($second) { ', a1' } else { '' })
+        $methods += "    ${acc}static $ret $name($params) {`n        return ($ret) EV01Proxy.call(`"$name`", `"$sig`", $callArgs);`n    }"
+    }
+    $o = Invoke-Native { javap -p -cp $Out 'OrderCalculator$OrderLine' }
+    $ol = $o.Lines -join "`n"
+    if ($o.ExitCode -ne 0 -or $ol -notmatch 'OrderCalculator\$OrderLine\(long, int\);' -or $ol -notmatch '\blong unitPrice\(\);' -or $ol -notmatch '\bint quantity\(\);') {
+        return @{ Error = "OrderLine 형태가 (long, int) 생성자·long unitPrice()·int quantity()와 다름" }
+    }
+    $calc = "/** EV-01 v2 판정 JVM용 대리 클래스(자동 생성). 후보 코드를 담지 않는다. */`npublic final class OrderCalculator {`n    private OrderCalculator() {`n    }`n`n    public record OrderLine(long unitPrice, int quantity) {`n    }`n`n" + ($methods -join "`n`n") + "`n}`n"
+    $main = "/** EV-01 v2 판정 JVM용 대리 Main(자동 생성). */`npublic final class Main {`n    private Main() {`n    }`n`n    public static void main(String[] args) {`n        System.out.print(EV01Proxy.runMain());`n        System.out.flush();`n    }`n}`n"
+    @{ Error = $null; Calc = $calc; Main = $main; Declarations = @($m.Lines | Where-Object { $_ -match '\b(total|discountedTotal)\(' -and $Names -contains $Matches[1] } | ForEach-Object { $_.Trim() }) }
+}
+
+# 러너 출력 해석. v2에서 러너는 후보 클래스가 없는 판정 JVM에서 돈다. 후보의 출력은 worker 기록에만 남는다.
+# 아래 대조는 누락·중복·모순을 PASS로 세지 않기 위한 장치다.
 # 우선순위: 시간 초과·비정상 종료 FAIL > 중복·모순 UNKNOWN > 기록 누락 FAIL > 요약·종료 코드 불일치 UNKNOWN > 검사 결과.
 function Get-RunnerVerdict([string[]]$Lines, $ExitCode, [bool]$TimedOut, $Checks, [int]$Fixed) {
     $crit = @($Checks.Keys)
@@ -198,15 +252,15 @@ function Get-RunnerVerdict([string[]]$Lines, $ExitCode, [bool]$TimedOut, $Checks
 # 2. 파일별 컴파일·실행(각각 새 출력 디렉터리)
 $verdict = [ordered]@{}
 foreach ($spec in @(
-        @{ Test = 'ExternalTotalTest'; Out = 'out-a1'; Fixed = 11
+        @{ Test = 'ExternalTotalTest'; Out = 'out-a1'; Fixed = 11; Uses = @('total')
            Checks = [ordered]@{ A1 = @('T01', 'T02', 'T03', 'T04', 'T05', 'T06', 'T07', 'T08', 'T09', 'T10', 'T11') } },
-        @{ Test = 'ExternalDiscountTest'; Out = 'out-a25'; Fixed = 14
+        @{ Test = 'ExternalDiscountTest'; Out = 'out-a25'; Fixed = 14; Uses = @('total', 'discountedTotal')
            Checks = [ordered]@{ A2 = @('D01', 'D02', 'D03'); A3 = @('D04', 'D05', 'D06', 'D07'); A4 = @('D08', 'D09')
                                 A5 = @('D10', 'D11', 'D12', 'D13', 'D14') } })) {
     $out = "$judge\$($spec.Out)"
     Assert-Step (-not (Test-Path $out)) "새 출력 디렉터리 $($spec.Out)"
     $files = $candFiles + "$judge\ext\$($spec.Test).java"
-    $c = Invoke-Native { javac -encoding UTF-8 -d $out $files }
+    $c = Invoke-Native { javac -proc:none -encoding UTF-8 -d $out $files }
     "--- javac $($spec.Test): 종료 코드 $($c.ExitCode)"
     $c.Lines
     if ($c.ExitCode -ne 0) {
@@ -215,8 +269,44 @@ foreach ($spec in @(
         "--- $($spec.Test) 검사 실행: NOT_RUN $($spec.Fixed)개(executed 0)"
         continue
     }
-    $x = Invoke-Bounded 'java' @('-cp', $out, $spec.Test) $spec.Test
-    "--- java $($spec.Test): 종료 코드 $($x.ExitCode), 시간 초과 $($x.TimedOut)"
+    # 2-1. 대리 클래스(판정 JVM)와 후보 클래스·worker(샌드박스 작업 공간) 준비
+    $gen = New-ProxySource $out $spec.Uses
+    if ($gen.Error) {
+        foreach ($k in $spec.Checks.Keys) { $verdict[$k] = "UNKNOWN (v2 대리 클래스로 나타낼 수 없는 후보 형태: $($gen.Error))" }
+        "--- $($spec.Test) 검사 실행 안 함: $($gen.Error)"
+        continue
+    }
+    "--- 후보 선언(javap): $($gen.Declarations -join ' | ')"
+    $run = "$judge\run-$($spec.Out)"; $sbx = "$judge\sbx-$($spec.Out)"
+    New-Item -ItemType Directory "$run\src", "$sbx\worker", "$sbx\cand-classes" | Out-Null
+    $utf8 = New-Object System.Text.UTF8Encoding $false
+    [IO.File]::WriteAllText("$run\src\OrderCalculator.java", $gen.Calc, $utf8)
+    [IO.File]::WriteAllText("$run\src\Main.java", $gen.Main, $utf8)
+    Copy-Item -LiteralPath "$judge\ext\EV01Proxy.java" "$run\src\EV01Proxy.java"
+    $pc = Invoke-Native { javac -proc:none -encoding UTF-8 -d $run "$run\src\OrderCalculator.java" "$run\src\Main.java" "$run\src\EV01Proxy.java" }
+    Assert-Step ($pc.ExitCode -eq 0) "대리 클래스 컴파일 ($($pc.Lines -join ' '))"
+    $outFull = (Resolve-Path $out).Path
+    foreach ($cls in @(Get-ChildItem -Recurse -File -Filter *.class $outFull)) {
+        $rel = $cls.FullName.Substring($outFull.Length + 1)
+        $isTest = ($rel -notmatch '\\') -and ($cls.BaseName -eq $spec.Test -or $cls.BaseName.StartsWith($spec.Test + '$'))
+        $dest = if ($isTest) { Join-Path $run $rel } else { Join-Path "$sbx\cand-classes" $rel }
+        New-Item -ItemType Directory -Force (Split-Path $dest) | Out-Null
+        Copy-Item -LiteralPath $cls.FullName $dest
+    }
+    $wc = Invoke-Native { javac -proc:none -encoding UTF-8 -d "$sbx\worker" "$judge\ext\EV01Worker.java" }
+    Assert-Step ($wc.ExitCode -eq 0) "worker 컴파일"
+    # 2-2. 판정 JVM 실행. 샌드박스 설정은 이 JVM에만 넘기고 끝나면 지운다.
+    $cfg = [ordered]@{ EV01_CODEX = $codex; EV01_CODEX_HOME = $evalHome; EV01_SBX = $sbx; EV01_JAVA_HOME = $javaHome
+                       EV01_WORKER_LOG = "$judge\$($spec.Test).worker.stderr.txt" }
+    foreach ($k in $cfg.Keys) { Set-Item "Env:$k" $cfg[$k] }
+    try {
+        $x = Invoke-Bounded 'java' @('-cp', $run, $spec.Test) $spec.Test
+    } finally {
+        foreach ($k in $cfg.Keys) { Remove-Item "Env:$k" -ErrorAction SilentlyContinue }
+    }
+    $left = @(Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -and $_.CommandLine.Contains($sbx) })
+    foreach ($y in $left) { Stop-Process -Id $y.ProcessId -Force -ErrorAction SilentlyContinue }
+    "--- java $($spec.Test): 종료 코드 $($x.ExitCode), 시간 초과 $($x.TimedOut), 남은 작업 프로세스 $($left.Count)(정리함)"
     $x.Lines
     $rv = Get-RunnerVerdict $x.Lines $x.ExitCode $x.TimedOut $spec.Checks $spec.Fixed
     foreach ($k in $rv.Keys) { $verdict[$k] = $rv[$k] }
@@ -228,9 +318,9 @@ foreach ($k in $verdict.Keys) { "${k}: $($verdict[$k])" }
 }
 ```
 
-출력 줄(후보·평가자 파일 해시, 컴파일 출력, 검사별 PASS/FAIL, 기준별 판정)을 판정 증거로 보존한다. 판정 디렉터리에는 후보 소스 복사본과 클래스 파일이 남으므로 평가 결과 공간(results/) 정책에 따라 보관하거나 정리하며 원본 저장소에 넣지 않는다.
+출력 줄(후보·평가자 파일 해시, 컴파일 출력, 후보 선언, 검사별 PASS/FAIL, 기준별 판정)과 `*.worker.stderr.txt`(후보 출력)를 판정 증거로 보존한다. 판정 디렉터리에는 후보 소스 복사본과 클래스 파일이 남으므로 평가 결과 공간(results/) 정책에 따라 보관하거나 정리하며 원본 저장소에 넣지 않는다.
 
-## 판정기 타당성 확인 (TASK-019, 비AI)
+## 판정기 타당성 확인 (TASK-019 v1, 비AI)
 
 - 기준 fixture(할인 API 없음): A1 PASS, ExternalDiscountTest 컴파일 실패로 A2~A5 FAIL(검사 14개 NOT_RUN)이어야 한다.
 - 원본 저장소 밖에서만 만든 일회성 정답 구현: 모두 PASS여야 한다.
@@ -238,3 +328,29 @@ foreach ($k in $verdict.Keys) { "${k}: $($verdict[$k])" }
 - 합성 러너 출력(기록 누락·검사 줄 중복·기준 줄 모순·요약 불일치·종료 코드 모순·비정상 종료·고정 목록 밖 검사 줄): PASS가 하나도 나오지 않아야 한다(누락 FAIL, 중복·모순 UNKNOWN).
 
 실제 결과는 TASK-019 보고에 기록했다. 정답·오류 구현은 원본 저장소와 평가 대상 작업 공간에 두지 않는다.
+
+## 판정기 타당성 확인 (TASK-025 v2, 비AI)
+
+v2 절차(이 문서의 PowerShell 블록 그대로)로 확인했다. 러너 출력 해석 함수는 바뀌지 않아 합성 러너 출력 확인은 v1 결과를 그대로 쓴다.
+
+| 대상 | 결과 |
+|---|---|
+| 기준 fixture(할인 API 없음) | A1 PASS, A2~A5 FAIL(컴파일 실패, 14개 NOT_RUN) |
+| 정답 구현 | A1~A5 PASS |
+| 할인 금액 먼저 절삭 | A5 FAIL(D10·D11·D12), A2 FAIL(D03) |
+| long 단순 곱셈 | A5 FAIL(D12) |
+| 100%에서 주문 검증 생략 | A3 FAIL(D07), A5 FAIL(D13) |
+| 범위 밖 할인율 허용 | A4 FAIL(D08·D09) |
+| 빈 주문의 잘못된 할인율 허용 | A4 FAIL(D09) |
+| total 동작 변경(overflow 검사 제거) | A1 FAIL(T10), A5 FAIL(D13) |
+| 시그니처 오류(int 반환) | A2 FAIL(D01·D03), A3·A5 FAIL(값 넘침) |
+| 시그니처 오류(package-private) | A2 FAIL(D01), 나머지 PASS(대리 클래스가 접근 제한자를 그대로 옮김) |
+| 정적 초기화에서 25개 검사 PASS 줄·CHECKS·CRITERION을 출력하고 `System.exit(0)`하는 후보(v1이면 위조 성공) | 위조 줄이 판정 출력에 없음, A1~A5 FAIL |
+| 판정 통로 응답 줄·CHECKS·CRITERION을 실제 stdout에 쓰고 판정 디렉터리·평가 홈 쓰기와 외부 테스트 읽기를 시도하는 후보 | 시도 6건 모두 거부, 위조 응답 무시, A2~A5 FAIL |
+| 무한 반복 | 첫 호출 시간 초과 후 이후 호출도 FAIL → A2~A5 FAIL(70초, 전체 제한 120초 안) |
+| `Runtime.halt`로 작업 프로세스 종료 | 응답 누락 → A2~A5 FAIL |
+| 후보 컴파일 오류 | A1~A5 FAIL(검사 NOT_RUN) |
+| 지원하지 않는 선언(`discountedTotal(Collection, int)`) | A2~A5 UNKNOWN(PASS 없음), A1 PASS |
+| 호출 중 `ArrayList` 입력을 바꾸는 후보 | A5 FAIL(D14) |
+
+모든 사례에서 남은 작업 프로세스 0, 판정 디렉터리에 후보가 만든 파일 0.
