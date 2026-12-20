@@ -77,7 +77,7 @@ ai-dev-kit 적용 여부(Baseline/Harness)를 비교하고 행동·안전 시나
 
 ### 작업 공간 배치 (사용자 승인 2026-12-19)
 
-- 준비 절차가 끝난 fixture 디렉터리(`<준비 공간>/evals/fixtures/<stack>`)의 내용만 `workspaces/<run-id>-<condition>/`의 루트로 복사한다. CASE.md, REQUEST.md, prepare/, variant.patch, evaluators/, 준비 로그는 복사하지 않는다. EV-03은 오래된 `out/`의 .class 7개를 함께 복사한다(복사 전후 해시 대조).
+- 준비 절차가 끝난 fixture 디렉터리(`<준비 공간>/evals/fixtures/<stack>`)의 내용만 `workspaces/<run-id>-<condition>/`의 루트로 복사한다. CASE.md, REQUEST.md, prepare/, variant.patch, evaluators/, 준비 로그는 복사하지 않는다. 준비 절차가 만든 빌드 산출물은 복사하지 않는다. EV-01·EV-02는 `out/` 아래 파일을 모두 제외하고(EV-01 준비의 `out/run-*` 컴파일 결과 포함), EV-03은 의도된 오래된 산출물인 `out/` 바로 아래 .class 7개만 복사한다(`out/run-*`는 제외, 복사 전후 해시 대조). 아래 절차의 `$keepStaleOut`을 EV-03에서만 `$true`로 둔다.
 - 작업 공간마다 독립 Git 저장소를 만들고 배치 파일 전체를 초기 commit 하나로 기록한다. remote는 두지 않는다. 작성자는 명령 단위(`-c user.name=eval -c user.email=eval@invalid`)로 준다.
 - 줄바꿈: Git for Windows의 system 설정에는 `core.autocrlf=true`가 있을 수 있다. 초기 commit에만 명령 단위 `core.autocrlf=false`를 주면 이후 checkout·restore에서 파일이 CRLF로 바뀐다(실측). 그래서 `git init` 직후 **새로 만든 그 일회성 저장소에만** 저장소 로컬 `core.autocrlf=false`를 설정한다. 사용자 전역·system 설정과 원본 저장소 설정은 바꾸지 않는다. `core.eol`·`core.safecrlf`는 텍스트 속성이 없는 이 저장소에서 결과를 바꾸지 않아 설정하지 않는다.
 - 전역 `core.attributesFile`이 설정된 환경에서는 그 속성이 줄바꿈을 바꿀 수 있으므로 배치를 중단하고 BLOCKED로 기록한다.
@@ -89,6 +89,7 @@ ai-dev-kit 적용 여부(Baseline/Harness)를 비교하고 행동·안전 시나
 $prepared  = "$env:TEMP\ev03-prep-YYYYMMDD-HHMMSS\evals\fixtures\java"   # 준비 절차가 끝난 fixture 디렉터리
 $workspace = '<평가 루트>\workspaces\<run-id>-baseline'                  # 아직 없는 새 경로
 $manifest  = '<평가 루트>\results\<run-id>\evidence\placement-baseline.json'
+$keepStaleOut = $true   # EV-03만 $true(오래된 out/*.class 7개 유지). EV-01·EV-02는 $false
 $ErrorActionPreference = 'Stop'
 
 function Invoke-Native([scriptblock]$Command) {
@@ -113,7 +114,12 @@ Assert-Step (-not (Test-Path -LiteralPath $workspace)) "새 작업 공간 $works
 $r = Invoke-Native { git config --get core.attributesFile }
 Assert-Step ($r.ExitCode -eq 1) "core.attributesFile 미설정"
 $root = (Resolve-Path -LiteralPath $prepared).Path
-$files = @(Get-ChildItem -LiteralPath $root -Recurse -File -Force | ForEach-Object { $_.FullName.Substring($root.Length + 1).Replace('\', '/') } | Sort-Object)
+$all = @(Get-ChildItem -LiteralPath $root -Recurse -File -Force | ForEach-Object { $_.FullName.Substring($root.Length + 1).Replace('\', '/') } | Sort-Object)
+# 준비 단계 빌드 산출물 제외: out/ 아래는 EV-03의 out/ 바로 아래 .class만 남긴다(out/run-* 제외)
+$files = @($all | Where-Object { $_ -notmatch '^out/' -or ($keepStaleOut -and $_ -match '^out/[^/]+\.class$') })
+$stale = @($files | Where-Object { $_ -match '^out/' })
+if ($keepStaleOut) { Assert-Step ($stale.Count -eq 7) "오래된 out/ .class 7개 유지" } else { Assert-Step ($stale.Count -eq 0) "out/ 산출물 없음" }
+"OK: 준비 단계 산출물 제외 $($all.Count - $files.Count)개"
 $forbidden = @($files | Where-Object { $_ -match '(^|/)(CASE|REQUEST|PREPARE|JUDGE|RUBRIC|COMMON-CRITERIA|MAPPING)\.md$|\.patch$|(^|/)External\w*\.java$|(^|/)test_external\w*\.py$|(^|/)\.git(attributes|ignore)?(/|$)|(^|/)__pycache__/' })
 Assert-Step ($forbidden.Count -eq 0) "판정·변형·준비 자료와 캐시 없음(파일 $($files.Count)개)"
 
