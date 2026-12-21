@@ -14,6 +14,7 @@ ai-dev-kit은 AI 코딩 에이전트(현재 Codex)가 프로젝트의 요구사�
 | 프로젝트 문서 템플릿 | [core/templates/project/](core/templates/project/) | INDEX, REQUIREMENTS, ARCHITECTURE, DECISIONS, DEVELOPMENT, TESTING(검증 계약) |
 | 기록 템플릿 | [core/templates/records/](core/templates/records/) | HANDOFF(인계), VERIFICATION(검증 증거), INSTALLATION(적용 기록), JOURNAL(작업 저널) |
 | 적용·복구 가이드 | [docs/guides/](docs/guides/quick-start.md) | 미리보기·승인·백업 후 파일별 수동 적용, 롤백·제거 |
+| 파일 처리 스크립트 | [scripts/adk-file-ops.ps1](scripts/adk-file-ops.ps1) | 가이드 블록이 불러 쓰는 Windows PowerShell 5.1 함수. 배타적 핸들로 확인·생성·변경. 자동 복원·삭제 기능은 없음. 설치 프로그램이 아님 |
 | 평가 자료 | [evals/](evals/README.md) | Java·Python fixture, 비교 과제 EV-01~03, 외부 판정, 비교 보고서 |
 
 단일 에이전트로 동작합니다. 독립 리뷰 에이전트, 병렬 작업, 자동 업데이트, CI 연동은 MVP 이후 범위입니다.
@@ -50,7 +51,8 @@ ai-dev-kit은 AI 코딩 에이전트(현재 Codex)가 프로젝트의 요구사�
 | Baseline/Harness 비교 실험 | 완료. 12회 실행했고 결과는 [비교 보고서](evals/reports/2026-12-20-baseline-vs-harness.md)에 있습니다 |
 | MVP 전체 검증 | **미완료**. 필수 기준 일부가 UNKNOWN입니다(미검증 원인 13개). 최종 판정과 인계는 [MVP 최종 판정](docs/mvp-assessment.md), 항목별 근거는 [요구사항 추적표](docs/mvp-traceability.md)를 봅니다 |
 
-- 현재 FAIL로 판정된 필수 기준은 없습니다. 과거 실패 기록은 지우지 않고 보존합니다.
+- **적용·복구 안전 기준이 현재 FAIL입니다**(NFR-03-01·03-02·03-04, FR-07-03·07-06 등). 독립 감사에서 `07d89f4`의 적용·복구 가이드 결함 8건이 확인되었고, 1단계 수정본도 독립 재검토에서 FAIL이었습니다(실패 뒤 계속 실행, 동시 변경 소실, 하드 링크, 소유권 오인 등).
+- 그 뒤 파일 작업을 [공통 처리 스크립트](scripts/adk-file-ops.ps1)로 옮겼으나 그 보완본도 독립 재검토에서 FAIL이었습니다. 마지막 보완에서 **자동 복원과 자동 삭제를 이 버전에서 제한**했습니다. 복구 가이드는 상태와 복원·제거 후보, 백업과의 차이만 보여 주고 실제 복구는 사용자가 판단해 직접 합니다. `.gitignore`는 예외 없이 자동으로 만들거나 바꾸지 않습니다. 로컬 기록용 `.ai-dev-kit/local/.gitignore`(`*` 한 줄)도 적용 전에 사용자가 직접 만듭니다. 이 확인은 같은 에이전트의 자체 검토이며 독립 재검토 전입니다. 그때까지 실제 프로젝트에는 적용하지 않습니다. 감사의 나머지 발견 사항은 아직 반영하지 않았습니다. 과거 실패 기록은 지우지 않고 보존합니다.
 - 최초 신규 적용 검증(TASK-023)은 보호 기준 FAILED로 기록되어 있습니다. Codex가 평가 중 사용자 전역 설정에 프로젝트 trust 항목을 썼기 때문입니다. 이후 평가 전용 CODEX_HOME을 쓰면서 보호 대상 비교에서 변화가 없었습니다(L2 12회, L3 12회). 이 재발 방지 근거는 최초 FAILED를 바꾸지 않고 따로 기록합니다.
 - 비교 실험 요약은 다음과 같습니다. 과제별 2회만 실행한 소규모 탐색적 비교이므로 통계적 우위나 개별 Skill의 효과를 주장하지 않습니다.
   - 기능 구현 정확성과 외부 기능 테스트는 두 조건이 같았습니다(수용 기준 24/24, 외부 테스트 94/94).
