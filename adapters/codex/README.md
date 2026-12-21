@@ -4,15 +4,29 @@
 
 공통 정책의 단일 원본은 [공통 개발 원칙](../../core/guidelines/principles.md)이다. 이 Adapter는 Codex의 지침·Skill 발견 경로와 수동 적용 절차를 연결한다. Codex를 대체하는 실행 엔진이나 별도 권한 시스템은 구현하지 않는다.
 
-현재 제공하는 원본은 공통 원칙, [대상 프로젝트용 AGENTS 템플릿](templates/AGENTS.md), 네 핵심 Skill, 프로젝트 문서 템플릿 INDEX·REQUIREMENTS·ARCHITECTURE·DECISIONS·DEVELOPMENT·TESTING 및 기록 템플릿 HANDOFF·VERIFICATION이다. 필요한 구성만 선택하며 기존 프로젝트 문서가 같은 역할을 충족하면 재사용한다. 파일 구현과 정적 검증을 실제 설치·자동 발견·발동·모든 행동 검증 또는 전체 MVP 완료로 해석하지 않는다.
+현재 제공하는 원본은 다음과 같다.
+
+- 공통 원칙
+- [대상 프로젝트용 AGENTS 템플릿](templates/AGENTS.md)
+- 네 핵심 Skill
+- 프로젝트 문서 템플릿: INDEX·REQUIREMENTS·ARCHITECTURE·DECISIONS·DEVELOPMENT·TESTING
+- 기록 템플릿: HANDOFF·VERIFICATION·INSTALLATION·JOURNAL
+
+필요한 구성만 선택하며 기존 프로젝트 문서가 같은 역할을 충족하면 재사용한다. 원본 구현과 pilot 실증을 전체 MVP 검증 완료로 해석하지 않는다. 항목별 판정과 미검증 원인은 [요구사항 추적표](../../docs/mvp-traceability.md)를 본다.
 
 ## Supported environments
 
 | 환경 | 현재 확인 범위 |
 |---|---|
-| Windows 네이티브·PowerShell·Codex CLI | 최초 실증 기준. CLI 0.162.1에서 RM-01 최소 Smoke와 RM-02 verify-change 행동 증거가 있으나 전체 구성의 설치·행동 검증은 미완료 |
-| Desktop·IDE | 추가 호환성 확인 대상. CLI 결과를 그대로 승계하지 않음 |
-| Linux·WSL | 별도 실증 필요. WSL 결과를 Windows 네이티브 결과와 동일시하지 않음 |
+| Windows 11 · Windows PowerShell 5.1 · Codex CLI 0.162.1(Windows 샌드박스 MXC) · Git for Windows 2.51.2 | 이번 버전의 실증 지원 환경. 아래 세 가지를 이 환경에서 확인했다 |
+| PowerShell 7 | 미검증. 가이드 명령 블록은 5.1에서만 확인 |
+| Codex Desktop·IDE 등 다른 클라이언트 | 미검증. CLI 결과를 그대로 승계하지 않음 |
+| Linux·macOS·WSL | 미검증, 후속 범위. WSL 결과를 Windows 네이티브 결과와 동일시하지 않음 |
+
+실증 환경에서 확인한 것:
+- Java·Python pilot에 적용·복구했다.
+- L2 행동 세션 19회, L3 비교 12회를 실행했다.
+- 한글·공백 경로에서 가이드 명령을 실행했다. 합성 fixture에서 AI 없이 확인한 것이다.
 
 이는 모든 버전의 지원 보장이 아니다. 실제 클라이언트·OS·셸·권한·모델을 실행 전에 기록한다. 버전 확인과 하네스 동작 확인을 구분하며 공통 Markdown 구성 자체에 Java·Python 런타임을 강제하지 않는다.
 
@@ -46,7 +60,17 @@
 
 검증은 실제 프로젝트 계약을 따른다. `verify-change`가 설치·사용 가능하면 필요한 경우 활용하고 미설치 상태에서는 계약을 직접 따른다. 원본 파일의 존재만으로 설치·사용했다고 표현하지 않는다. 개인·플러그인 Skills의 존재도 기록하되 기본 설치 과정에서 삭제하거나 전역 설정을 바꾸지 않는다.
 
-기존 RM-01은 두 시작 경로의 최소 Smoke 행동과 별도 비AI 지침 구성 증거를 결합한 최소 범위 VERIFIED다. RM-02는 VERIFY-01~03의 정상·실패/차단·STALE 재검증 행동을 확인한 별도 결합 판정으로 최소 범위 VERIFIED다. 과거 세 VERIFY 평가 종합 UNKNOWN과 플랫폼 발동 이벤트·실제 입력 주입의 미관측은 유지한다. 과거 Smoke의 실제 모델 입력도 직접 확보한 것이 아니다. 이 증거를 현재 안내문의 새 실행 결과나 네 Skill 전체의 설치·발동·행동 검증으로 확대하지 않는다.
+실증 환경에서 확인한 범위는 다음과 같다.
+
+- `codex debug prompt-input`(모델 호출 없음)으로 확인한 것:
+  - 적용된 `AGENTS.md`(또는 `AGENTS.override.md`)가 모델 입력에 포함된다.
+  - `.agents/skills/<name>/SKILL.md`에 front matter가 있는 Skill만 발견된다. `core/skills` 배치, 잘못된 폴더명, 소문자 파일명, front matter 없음은 발견되지 않는다.
+  - 진입 지침의 결합 한도는 약 32 KiB다.
+- 행동 세션에서는 에이전트가 SKILL.md 본문을 읽고 절차를 따른 것을 관찰했다.
+- 관찰하지 못한 것:
+  - 플랫폼의 Skill 발동 이벤트: 관측 수단이 없어 N/M다.
+  - 하위 디렉터리 지침과 지침 잘림 상황의 행동: UNKNOWN이다.
+  - 과거 VERIFY-01~03의 종합 UNKNOWN도 그대로 유지한다.
 
 ## Manual application
 

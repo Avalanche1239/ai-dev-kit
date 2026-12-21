@@ -46,7 +46,7 @@
 
 ## 3. 명령 예시 (Windows PowerShell 5.1)
 
-Windows PowerShell 5.1을 기본 지원 환경으로 한다. PowerShell 7, Linux, macOS, WSL에서는 이 명령을 검증하지 않았다. 아래 블록은 같은 PowerShell 창에서 순서대로 실행한다. `'<...>'`로 표시한 값은 자리표시자이므로 실제 값으로 바꾼다. 한글과 공백이 들어간 경로는 작은따옴표로 감싸고 `-LiteralPath`를 쓴다. 각 블록은 실패하면 `STOP:`으로 멈추며, 그 뒤 블록을 실행하지 않는다.
+Windows PowerShell 5.1을 기본 지원 환경으로 한다. 이번 버전의 실증 환경은 Windows 11, Windows PowerShell 5.1, Codex CLI 0.162.1(MXC), Git for Windows 2.51.2이다. 이 환경에서 한글·공백이 들어간 경로의 합성 프로젝트로 아래 블록을 실행해 확인했고, 신규 Java·Python pilot 적용에도 사용했다. PowerShell 7, Linux, macOS, WSL에서는 이 명령을 검증하지 않았으며 호환성을 보장하지 않는다. 아래 블록은 같은 PowerShell 창에서 순서대로 실행한다. `'<...>'`로 표시한 값은 자리표시자이므로 실제 값으로 바꾼다. 한글과 공백이 들어간 경로는 작은따옴표로 감싸고 `-LiteralPath`를 쓴다. 각 블록은 실패하면 `STOP:`으로 멈추며, 그 뒤 블록을 실행하지 않는다.
 
 파일 내용을 쓰거나 고칠 때 `Set-Content`, `Out-File`, `>` 리디렉션을 쓰지 않는다. PowerShell 5.1에서 인코딩과 줄바꿈이 바뀔 수 있다. 복사는 `Copy-Item`, 편집은 인코딩과 줄바꿈을 유지하는 편집기로 하고 해시로 확인한다.
 

@@ -20,12 +20,15 @@ JOURNAL에 적힌 마지막 진행 상태와 실제 파일을 비교해 파일�
 $files = @(
     @{ Rel = '<대상 상대 경로>'; Before = '<변경 전 SHA-256 또는 ABSENT>'; Applied = '<적용 후 SHA-256, 기록이 없으면 빈 값>' }
 )
+$id = '^([0-9A-Fa-f]{64}|ABSENT)$'
 foreach ($f in $files) {
     $p = Join-Path $root $f.Rel
     $now = if (Test-Path -LiteralPath $p) { (Get-FileHash -Algorithm SHA256 -LiteralPath $p).Hash } else { 'ABSENT' }
-    $state = if ($now -eq $f.Before) { '변경 전 상태(미실행 또는 되돌려짐)' }
-             elseif ($f.Applied -and $now -eq $f.Applied) { '적용 직후 상태' }
-             else { '기록과 다름(사용자 수정 또는 부분 쓰기)' }
+    $state = if ("$($f.Before)" -notmatch $id) { 'UNKNOWN(변경 전 식별 없음 또는 형식 오류)' }
+             elseif ($now -eq $f.Before) { '변경 전 상태(미실행 또는 되돌려짐)' }
+             elseif ("$($f.Applied)" -notmatch $id) { 'UNKNOWN(변경 전과 다르나 적용 후 식별 없음)' }
+             elseif ($now -eq $f.Applied) { '적용 직후 상태' }
+             else { 'CONFLICT(기록과 다름: 사용자 수정 또는 부분 쓰기)' }
     '{0}: {1}' -f $f.Rel, $state
 }
 ```
@@ -34,8 +37,12 @@ foreach ($f in $files) {
 |---|---|---|
 | 모든 파일이 변경 전 상태 | 대상 무변경 | 작업을 다시 계획하거나 종료. INSTALLATION을 새로 쓰지 않음 |
 | 일부는 적용 직후, 나머지는 변경 전 | PARTIAL | 실제 바뀐 파일만 목록으로 만들고 재개 또는 복구를 사용자가 선택 |
-| 기록과 다른 파일이 있음 | CONFLICT | 그 파일은 재개·복구 모두 멈추고 차이를 보고 |
-| JOURNAL이 없거나 식별이 비어 있음 | UNKNOWN | 자동으로 판단하지 않음. 부족한 근거를 보고 |
+| 변경 전·적용 후 식별이 모두 있고 현재가 둘 다와 다른 파일이 있음 | CONFLICT | 그 파일은 재개·복구 모두 멈추고 차이를 보고 |
+| JOURNAL이 없거나, 변경 전 식별이 비어 있거나 형식이 맞지 않음 | UNKNOWN | 변경 전 상태로도 충돌로도 판단하지 않음. 자동 재개·복구를 차단하고 부족한 근거를 보고 |
+| 현재가 변경 전과 다르지만 적용 후 식별이 비어 있음 | UNKNOWN | 적용 직후인지 사용자 수정인지 판단할 수 없음. 자동 재개·복구를 차단하고 부족한 근거를 보고 |
+
+- 식별 값은 SHA-256 64자리 또는 `ABSENT`만 인정한다. 그 밖의 값이나 자리표시자가 남아 있으면 UNKNOWN이다.
+- UNKNOWN 파일이 하나라도 있으면 작업 전체를 "대상 무변경"이나 PARTIAL로 확정하지 않는다. 근거를 보완할지, 그 파일을 사용자가 직접 확인할지는 사용자가 정한다.
 
 - 재개는 변경 전 상태인 파일이 승인 범위 안에 있고, 이미 적용한 파일이 적용 직후 상태이며, 백업 확인이 끝난 경우에만 한다. 하나라도 맞지 않으면 차단한다.
 - 부분 복구는 실제로 바뀐 파일만 적용 순서의 역순으로 검토한다. 바뀌지 않은 파일은 건드리지 않는다.
@@ -83,7 +90,7 @@ Assert-Step ((Get-FileHash -Algorithm SHA256 -LiteralPath $p).Hash -eq $beforeHa
 | REUSED | 바꾸지 않음. 원래 사용자 파일이다 |
 | 관리 기록 밖 사용자 파일 | 바꾸지 않음 |
 
-- 근거(before 사본, 적용 후 식별, JOURNAL)가 부족하면 그 파일의 제거를 차단하고 PARTIAL 또는 CONFLICT와 이유를 보고한다.
+- 근거(before 사본, 적용 후 식별, JOURNAL)가 부족하면 그 파일의 제거를 차단하고 UNKNOWN과 부족한 근거를 보고한다. 기록이 모두 있는데 현재 파일이 기록과 다르면 CONFLICT로 보고한다.
 - `.ai-dev-kit/` 폴더에 사용자 파일, 백업, 인계·검증 기록이 남아 있으면 폴더 전체를 지우지 않는다.
 - 진입 지침에서 공통 원칙 참조를 빼는 것과 `.ai-dev-kit/principles.md` 삭제를 함께 검토한다. 한쪽만 하면 깨진 참조가 남는다.
 - 제거 뒤 승인된 새 세션에서 지침·Skill·참조가 실제로 빠졌는지 확인해야 REMOVED로 기록한다. 확인 전에는 REMOVED로 적지 않는다.

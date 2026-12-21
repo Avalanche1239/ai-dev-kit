@@ -2,7 +2,7 @@
 
 이 디렉터리는 ai-dev-kit의 확정 정책, 설계 초안, 향후 구현 기준과 진행 현황을 관리합니다.
 
-최종 갱신일: 2026-12-19
+최종 갱신일: 2026-12-21
 
 ## 문서 목록
 
@@ -52,27 +52,37 @@
 
 ## 19단계 실제 구현 현황
 
-| 구현 항목 | 현재 상태 |
+| 마일스톤 | 내용 | 현재 상태 |
+|---|---|---|
+| RM-00 | 환경·범위 준비 | 완료 |
+| RM-01~03 | 공통 원칙·AGENTS 템플릿, verify-change와 검증 템플릿, 나머지 Skill 3종과 프로젝트·인계 템플릿 | 원본 구현 완료. 최소 범위 VERIFIED |
+| RM-04 | Java·Python fixture, 비교 과제 EV-01~03, 외부 판정, 평가 안내 | 구현 완료. 비교 전 조건 고정은 TASK-027에서 완료 |
+| RM-05 | 적용·복구 가이드, 두 스택 pilot 적용, 권한·보안·행동 검증 | 가이드 완료, pilot 적용·복구 실증. 필수 시나리오 40건 중 35건 충족, 5건 UNKNOWN. 완료 미충족 |
+| RM-06 | Baseline/Harness 비교 12회, 지표 집계, 비교 보고서 | 완료(TASK-027~030) |
+| RM-07 | 요구사항 추적, 사용 문서·지원 환경 정리, 최종 판정 | TASK-031·032 완료, TASK-033 최종 판정 남음 |
+
+- 평가 사용량: L2 행동 세션 19/19(승인된 한도 전부 사용), L3 비교 실행 12/12.
+- 현재 상태: MVP 산출물 8개의 원본은 구현되어 있다. **MVP 전체 검증은 미완료다.**
+  - 필수 기준 일부가 UNKNOWN이며 미검증 원인은 12개다.
+  - 현재 FAIL은 없다.
+  - 항목별 판정과 근거는 [요구사항 추적표](mvp-traceability.md)에 있다.
+- 보존하는 기록:
+  - TASK-023 최초 보호 검증 FAILED(평가 중 사용자 전역 설정에 trust 기록). 이후 평가 전용 CODEX_HOME을 쓴 재발 방지 근거는 따로 기록한다.
+  - SEV-14 이전 버전 FAIL.
+  - 과거 VERIFY-01~03의 종합 UNKNOWN.
+- 비교 실험:
+  - 구현 정확성과 외부 기능 테스트는 두 조건이 같았다.
+  - 검증 보고의 완전성에서는 하네스의 개선 가능성을 관찰했다.
+  - 하네스 조건의 시간·토큰 사용은 늘었다.
+  - 모델·추론은 설정값만 통제했고 실제 적용값은 UNKNOWN이다.
+  - 자세한 내용은 [비교 보고서](../evals/reports/2026-12-20-baseline-vs-harness.md)에 있다.
+- 실증 지원 환경은 Windows 11, Windows PowerShell 5.1, Codex CLI 0.162.1(MXC)이다. Linux·macOS·WSL·다른 클라이언트는 후속 범위다([Codex Adapter](../adapters/codex/README.md)).
+
+| 구현·검증 문서 | 내용 |
 |---|---|
-| RM-00 | 완료 |
-| RM-01 | 최소 범위 VERIFIED |
-| RM-02 | 최소 범위 VERIFIED |
-| TASK-011~014 | 원본 구현 및 정적 검증 완료 |
-| TASK-015 | VERIFIED (통합 정적 검증 범위) |
-| RM-03 | 최소 범위 VERIFIED |
-| TASK-016~017 | Java·Python fixture 구현 및 비AI 검증 완료 |
-| TASK-018 | 비교 과제 EV-01~03 정의 및 초기 상태 재현 검증 완료 |
-| TASK-019 | 외부 판정 자료 구현 및 비AI 검증 완료 (실제 AI 평가·판정 격리 실증 아님) |
-| TASK-020 | 평가 실행 안내·기록·보고 양식 구현 및 정적·비AI 검증 완료 |
-| RM-04 | 평가 준비 자료 완성, VERIFIED 아님 (독립 확인·실행 조건 고정·판정 격리 미확인) |
-| TASK-021 | 적용 기록·로컬 작업 저널 원본 템플릿 구현 및 정적·합성 사례 검증 완료 (실제 설치·복구 검증 아님) |
-| TASK-022 | 신규·기존 수동 적용 및 복구 가이드 구현, 합성 프로젝트 명령 검증 완료 (실제 적용·복구 아님) |
-| RM-05 | 진행 중 (다음 작업: TASK-023) |
-| RM-06~07 | 아직 미완료 |
-
-공통 원칙·배포용 AGENTS, 네 Skill(plan-change·debug-failure·verify-change·review-change), 프로젝트 문서 템플릿 INDEX·REQUIREMENTS·ARCHITECTURE·DECISIONS·DEVELOPMENT·TESTING 및 HANDOFF·VERIFICATION·INSTALLATION·JOURNAL 원본을 제공합니다. 실제 제공 구성·선택 적용 범위는 [Codex Adapter](../adapters/codex/README.md)와 [초기 Quick Start](guides/quick-start.md)를 참조합니다.
-
-전체 MVP와 실제 네 Skill 통합 설치·발동/비발동·세션 재개·두 스택 행동·컨텍스트 효과·복구·보안·통제 비교는 미완료입니다. 기존 VERIFY-01~03 평가 종합 UNKNOWN 및 플랫폼 발동 이벤트·입력 주입 미관측을 유지합니다. 원본 파일의 구현을 실제 적용·설치나 모든 행동 검증 완료로 해석하지 않습니다.
+| [Quick Start](guides/quick-start.md), [신규 적용](guides/apply-new-project.md), [기존 적용](guides/apply-existing-project.md), [복구](guides/recovery.md) | 수동 적용·복구 절차 |
+| [요구사항 추적표](mvp-traceability.md) | MVP 산출물·FR·NFR·MV·시나리오 판정, 미검증 원인과 후속 검증 목록 |
+| [평가 안내](../evals/README.md), [비교 보고서](../evals/reports/2026-12-20-baseline-vs-harness.md) | 평가 자료와 비교 결과 |
 
 ## 문서 관리 원칙
 
@@ -85,4 +95,4 @@
 
 ## 다음 작업
 
-과거 문서의 후속 결정 및 구현 연결 보완 사항은 [18단계 최종 검토](planning/18-design-consistency-review.md)를 참조합니다. TASK-015 통합 정적 재검증과 RM-03 최소 범위를 확인했습니다. RM-04에서는 TASK-016~017 fixture, TASK-018 비교 과제 EV-01~03, TASK-019 외부 판정 자료, TASK-020 평가 실행 안내·기록 양식([evals/README.md](../evals/README.md))을 구현·비AI 검증해 평가 준비 자료를 완성했습니다. RM-04는 VERIFIED가 아닙니다. 판정 자료 작성자와 다른 독립 확인, 실행 조건 고정(TASK-027), 판정 격리·후보 실행 통제·판정 출력 신뢰성 확인이 남아 있습니다. 기존 L2 행동 확인은 5회(Smoke 2회, VERIFY 3회) 실제 실행했고, EV-01~03 AI 비교 평가(L3)는 0회로 아직 실행하지 않았습니다. RM-05 / TASK-021에서 적용 기록(INSTALLATION)과 로컬 작업 저널(JOURNAL) 원본 템플릿을 구현했습니다. 실제 설치·복구·행동 검증은 아직 하지 않았습니다. 평가 실행 전제 G1~G7 중 미실증 항목 때문에 실제 평가는 BLOCKED 상태입니다. RM-05 / TASK-022에서 [신규 프로젝트 적용](guides/apply-new-project.md)·[기존 프로젝트 적용](guides/apply-existing-project.md)·[복구](guides/recovery.md) 가이드를 작성하고 Windows PowerShell 5.1 합성 프로젝트에서 명령만 확인했습니다. 실제 하네스 적용과 행동 검증은 아직 실행하지 않았고, 실제 Baseline/Harness 평가는 BLOCKED 상태이며, 전체 MVP와 RM-04의 미확인 조건도 그대로입니다. 평가 사용량은 L2 5/16, L3 0/12입니다. 다음 작업은 TASK-023(신규 Java/Python 프로젝트 적용)입니다. 후속 구현·실제 적용·평가는 각각 별도 승인 범위에서 진행합니다.
+다음은 TASK-033이다. MVP 상태를 최종 판정하고 비교 결과를 해석하며 후속 후보를 정리한다. 미검증 원인 12개의 행동 검증은 추가 평가 승인이 있을 때만 진행한다. 후속 구현·평가·공개는 각각 별도 승인 범위에서 진행한다.
