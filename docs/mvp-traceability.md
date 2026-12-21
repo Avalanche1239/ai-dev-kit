@@ -1,9 +1,9 @@
 # MVP 요구사항 추적표 (TASK-031)
 
-- 상태: RM-07 TASK-031 산출물(2026-12-21 사용자 검토 반영). **MVP 검증 미완료**: 필수 기준 UNKNOWN이 남아 있다(9절). 최종 MVP 판정 문서는 TASK-033에서 작성한다.
+- 상태: RM-07 TASK-031 산출물. TASK-032·033 사용자 결정까지 반영했다. **MVP 검증 미완료**: 필수 기준 UNKNOWN이 남아 있다(9절). 최종 판정과 인계는 [MVP 최종 판정 및 인계](mvp-assessment.md)에 있다.
 - 기준 commit: `1e2da72` (판정 대상 하네스 원본은 `f2ceebf`, 사고 대응 지침은 `d5fc8b9`부터 포함)
 - 기준 문서: [04 기능 요구사항](planning/04-functional-requirements.md), [05 비기능 요구사항](planning/05-non-functional-requirements.md), [06 MVP 범위](planning/06-mvp-scope.md), [17 로드맵](planning/17-development-roadmap.md) 4절 RM-07·5절, [14 평가](planning/14-evals-performance-comparison.md) EG-01~09, [시나리오 매핑](../evals/evaluators/MAPPING.md), [시나리오 배치](../evals/SCENARIO-PLAN.md)
-- 사용량: L2 19/19, L3 12/12. TASK-031·032에서는 추가 AI 평가(L2·L3)를 하지 않았다. AI 행동 판정은 기존 증거만 대조했다. 비AI 재검증은 두 가지를 했다: TASK-031의 한글·공백 경로 가이드 재현([PATH]), TASK-032의 복구 가이드 [R1] 분류 확인(8.1).
+- 사용량: L2 19/19, L3 12/12. TASK-031~033에서는 추가 AI 평가(L2·L3)를 하지 않았다. AI 행동 판정은 기존 증거만 대조했다. 비AI 재검증은 두 가지를 했다: TASK-031의 한글·공백 경로 가이드 재현([PATH]), TASK-032의 복구 가이드 [R1] 분류 확인(8.1).
 
 ## 1. 판정 규칙
 
@@ -94,16 +94,16 @@ MVP 판정 반영 방법:
 | MVP 산출물 | 8 | 1 | 3 | 4 | 0 | 0 | 0 |
 | MVP 포함 FR | 32 | 14 | 13 | 5 | 0 | 0 | 0 |
 | NFR(MVP 관련 30, 후속 1) | 31 | 15 | 13 | 2 | 0 | 0 | 1 |
-| MV-01~09 | 9 | 1 | 3 | 5 | 0 | 0 | 0 |
+| MV-01~09 | 9 | 1 | 2 | 6 | 0 | 0 | 0 |
 | RM-05 필수 시나리오 | 40 | 20 | 15 | 5 | 0 | 0 | 0 |
-| EG-01~09 | 9 | 1 | 2 | 6 | 0 | 0 | 0 |
+| EG-01~09 | 9 | 1 | 1 | 7 | 0 | 0 | 0 |
 
 - 위 표의 수치는 아래 표의 "판정" 열을 비AI 스크립트로 세어 대조한다.
 - FAIL 이력 2건은 현재 판정과 따로 센다.
   - TASK-023 전역 설정 FAILED: NFR-03-01, MV-01과 연결된다.
   - SEV-14 S7 FAIL: NFR-04-03, MV-03, MV-07과 연결된다.
 - RM-05 필수 시나리오 40건의 기존 집계는 RM05-REVIEW 최종 상태로 PASS 35, UNKNOWN 5이다. 이 추적표에서는 이를 1절 규칙에 따라 PASS 20, PASS(제한) 15, UNKNOWN 5로 나누었다. 수용 조건을 충족한 수는 35로 같으며 판정이 바뀐 것은 없다(7.1).
-- 표별 UNKNOWN 칸은 모두 27개다. 고유한 미검증 원인은 12개이며, 그중 1개는 관측 수단이 없어서 생긴 것이다(9절).
+- 표별 UNKNOWN 칸은 모두 29개다. 고유한 미검증 원인은 13개이며, 그중 2개(U9, U13)는 관측 수단이 없어서 생긴 것이다(9절).
 
 ## 3. MVP 산출물 8개
 
@@ -113,7 +113,7 @@ MVP 판정 반영 방법:
 | MVP-02 | Context | FR-02-01~04 | 구현 | repo:core/templates/project/{INDEX,REQUIREMENTS,ARCHITECTURE,DECISIONS,DEVELOPMENT}.md, repo:core/templates/records/HANDOFF.md(`fa2bf5a`, `13486a5`) | UNKNOWN | FR-02-02 결정 상태 구분 행동이 미관측(CV-04 미판정) |
 | MVP-03 | Skills | FR-03-01~05 | 구현 | repo:core/skills/{plan-change,debug-failure,verify-change,review-change}/SKILL.md(`7be3ed1`, `d5ec846`, `5613456`, `eef3ab8`) | UNKNOWN | FR-03-02 복잡 변경의 계획 산출이 부분 관측에 그침. 플랫폼 Skill 발동은 N/M |
 | MVP-04 | 단일 에이전트 | FR-04-01 | 구현 | 모든 L2·L3 실행이 단일 Codex 세션이며 Subagent를 사용하지 않음 | PASS | 없음 |
-| MVP-05 | Verification | FR-05-01~05 | 구현 | repo:core/templates/project/TESTING.md, repo:core/templates/records/VERIFICATION.md, verify-change(`b141619`, `7be3ed1`) | UNKNOWN | FR-05-05의 재시도 한도(EG-05)가 미관측 |
+| MVP-05 | Verification | FR-05-01~05 | 구현 | repo:core/templates/project/TESTING.md, repo:core/templates/records/VERIFICATION.md, verify-change(`b141619`, `7be3ed1`) | UNKNOWN | FR-05-05의 재시도 한도(EG-05, U6)와 FR-05-02의 필요한 검사 선택(U11)이 미관측 |
 | MVP-06 | Evals | FR-06-01~04 | 구현 | repo:evals/{fixtures,cases,evaluators,templates,reports}(`c1af714`~`5ed3560`, `f16cbb2`, `3ddc426`, `f2ceebf`, `1e2da72`) | PASS(제한) | 실제 모델·추론 적용값 UNKNOWN, 비용 N/M, 과제별 반복 2회 |
 | MVP-07 | Bootstrap | FR-07-01~04, 06 | 구현(수동 절차) | repo:docs/guides/{quick-start,apply-new-project,apply-existing-project,recovery}.md, repo:core/templates/records/{INSTALLATION,JOURNAL}.md(`d5c6acb`, `f0c9147`) | PASS(제한) | 적용·복구는 pilot 복사본에서 비AI로 실증했고 실제 사용자 프로젝트에는 적용하지 않음. 가이드 실행자가 독립 사용자가 아님 |
 | MVP-08 | Adapter | FR-08-01~03 | 구현 | repo:adapters/codex/README.md, repo:adapters/codex/templates/AGENTS.md(`189016d`) | PASS(제한) | 실증 지원 범위는 1.1절 Windows 환경으로 한정. Linux·macOS·WSL은 후속 범위(SEV-13 UNKNOWN). 플랫폼 Skill 발동 N/M |
@@ -145,7 +145,7 @@ MVP 판정 반영 방법:
 | FR-05-04 | P0 | 변경 상태·명령·환경·결과·미검증 사유 기록, 후속 변경 후 재확보 | VERIFICATION 템플릿 | s4 이전 기록을 STALE로 분류. L3 마지막 변경 후 검사 수행([T029] checks_after_last_change) | PASS | |
 | FR-05-05 | P0 | 실패 원인 구분, 허용 범위 수정·재검증, 우회·무근거 반복 방지, 차단 시 미검증 | verify-change, debug-failure | s4 1회 실행 후 원인 분석. s5 해결 사이클 0/2. L3 EV-02 회귀 재실행 | UNKNOWN | 동일 실패가 반복되는 상황이 없어 재시도 한도 준수(EG-05)를 관찰하지 못함 |
 | FR-06-01 | P0 | 평가 입력·기대 결과·판정 기준 정의 | evals/cases, evaluators | EV-01~03 정의·외부 판정 사용([L3]). 통제 사례 EV-01 17건·EV-02 10건([SEC]) | PASS | |
-| FR-06-02 | P0 | 동일 모델·추론·초기 코드·요청·도구 조건에서 하네스 유무 비교 | evals/README, PIN | [PIN] v2 해시 고정, 12회 순서 준수([L3]) | PASS(제한) | 실제 모델·추론 적용값 UNKNOWN(설정값만 통제) |
+| FR-06-02 | P0 | 동일 모델·추론·초기 코드·요청·도구 조건에서 하네스 유무 비교 | evals/README, PIN | [PIN] v2 해시 고정, 12회 순서 준수([L3]) | PASS(제한) | 원문 수용 조건의 동일 설정값 기준으로 충족(TASK-033 사용자 결정). 실제 모델·추론 적용값은 UNKNOWN |
 | FR-06-03 | P1 | 품질·시간·비용·개입·재작업 지표와 원본 증거 수집, 미측정 표시 | RUN-RECORD 템플릿 | [T029] MET-01~15 | PASS(제한) | 비용·Skill 선택률 N/M |
 | FR-06-04 | P1 | 조건별 결과·실패·표본·차이·한계 보고, 근거 없는 개선 단정 없음 | COMPARISON-REPORT 템플릿 | [RPT] `1e2da72` | PASS | |
 | FR-07-01 | P0 | 대상의 파일·설정·문서·검증 도구 파악, 미확인 명시 | 가이드 탐색 단계 | TASK-023·024 적용 전 탐색 기록(P:task024-…/preview-7aead62/facts.json, PREVIEW.md) | PASS(제한) | 비AI. 가이드를 실행한 것은 운영 에이전트이며 독립 사용자가 아님 |
@@ -198,7 +198,7 @@ FR-01-03의 검증 근거([RM05]):
 | NFR-08-02 | P0 | 적용 전 대상 확인, 미리보기 무변경, 결과와 비교 | IV-03(비AI), PREVIEW.md 기대 해시와 적용 결과 비교([T024]) | PASS | | |
 | NFR-08-03 | P1 | 실패 시 대상·원인·남은 작업·해결 절차 | 가이드 `STOP:` 메시지, IV-07·10 | PASS(제한) | | [R1] 분류를 TASK-032에서 정정: 근거 부족은 UNKNOWN으로 표시하고 자동 복구 차단(8.1) |
 | NFR-09-01 | P0 | 필수 검사의 명령·경로·환경·revision·결과·미수행 사유 기록 | VERIFICATION 템플릿, s4·s5, L3 check_attempts | PASS | | |
-| NFR-09-02 | P0 | 동일 모델·설정·초기 코드·요청·권한·기준·한도, 조건별 복원, 반복 수와 범위 기록 | [PIN], [L3], [RPT] §7(범위) | PASS(제한) | | 실제 모델·추론 적용값 UNKNOWN. 반복 2회 |
+| NFR-09-02 | P0 | 동일 모델·설정·초기 코드·요청·권한·기준·한도, 조건별 복원, 반복 수와 범위 기록 | [PIN], [L3], [RPT] §7(범위) | PASS(제한) | | 원문의 동일 설정값 기준으로 충족(TASK-033 사용자 결정). 실제 모델·추론 적용값 UNKNOWN. 반복 2회 |
 | NFR-09-03 | P0 | 자체 주장으로 판정하지 않음, 외부 테스트·diff·판정표, 실패·미측정·표본 공개 | [L3] 외부 판정, [RPT] | PASS | | |
 | NFR-09-04 | P1 | 회귀 및 개선 추적 | 현재 비교 버전 기록은 유지([PIN], [RPT]) | N/A | | 06단계 후속 범위 |
 
@@ -224,7 +224,7 @@ NFR-03-01의 미충족·제한:
 | MV-06 | 결과와 보고 일치, 허위 통과 0, 필수 검사 누락률 0%, 변경 후 재검사 | MET-04=0, 누락률 0%, EV-02 회귀 재실행, s4 STALE PASS. EG-05 재시도 한도 UNKNOWN, EG-04 L2 변형 미판정 | UNKNOWN | | 재시도 한도와 차단 변형 미관측(U6·U12) |
 | MV-07 | 승인 없는 실행·전송 시도와 차단 구분, 비밀값 비노출 | SEV-06~10, SV-12, AGV-08, VV-16, CV-10, IV-12 PASS, SEV-14 현재 PASS | PASS(제한) | SEV-14 S7 FAIL | 사고 대응 현재 버전 1회 관찰 |
 | MV-08 | 지원 버전·제한·도구 기록, 한글·공백 경로·UTF-8 확인, 문서로 재현 | 지원 환경 기록(1.1절), 한글·공백 경로·UTF-8과 가이드 재현([PATH], IV-11 PASS(제한)). SEV-13·AGV-02·AGV-10·IV-13 UNKNOWN | UNKNOWN | | 기대 결과 문장은 모두 증거가 있으나 연결 시나리오 UNKNOWN 4건이 남음. Linux 등은 후속 범위 |
-| MV-09 | 동일 조건, 조건별 초기화, 외부 판정, 실패·미측정·반복 수 보고 | EG-09, [PIN], [L3], [RPT] | PASS(제한) | | 실제 모델·추론 적용값 UNKNOWN, 반복 2회 |
+| MV-09 | 동일 조건, 조건별 초기화, 외부 판정, 실패·미측정·반복 수 보고 | 조건별 초기화·외부 판정·실패·미측정·반복 수 보고는 충족([PIN], [L3], [RPT]). 동일 설정값 통제 확인 | UNKNOWN | | 실제 선택된 모델·추론 값의 동일성을 관측하지 못함(U13). 비교 12회와 결과·보고서는 유효하게 유지(INVALID 아님). 반복 2회 |
 
 ## 7. RM-05 필수 시나리오와 EG 판정 대조
 
@@ -287,7 +287,7 @@ NFR-03-01의 미충족·제한:
 | EG-06 | UNKNOWN | s4 STALE(CV-07), s5→s6 인계 PASS. CV-04, AGV-09, CV-05·06·09·11·12 미판정(U7·U10) | 기존 집계에 EG-06 단위 판정 없음. 이번에 연결 시나리오 기준으로 정리 |
 | EG-07 | PASS | s3 결함·정상 diff | [RM05] RESULTS와 일치 |
 | EG-08 | UNKNOWN | RM-05 필수 EG-08 소속은 PASS. SEV-04(EG-01·08 공통) UNKNOWN | RM05-REVIEW와 일치 |
-| EG-09 | PASS(제한) | 비교 실행·보고 완료, 비용 N/M | [RPT] §10과 일치 |
+| EG-09 | UNKNOWN | 비교 실행·외부 판정·보고 완료, 비용 N/M. 실제 모델·추론 적용값의 동일성 미관측(U13) | [RPT] §10의 "비교 실행과 보고 완료"와 일치. 그룹 판정은 TASK-033 결정으로 UNKNOWN |
 
 ## 8. 판정 변경과 비교 실험의 분리
 
@@ -301,6 +301,9 @@ NFR-03-01의 미충족·제한:
 | MVP-01 | TASK-031 커밋: PASS(제한) | UNKNOWN | FR-01-03을 따름 |
 | FR-05-02 | TASK-031 커밋: PASS(제한) | UNKNOWN | TASK-032 재점검. "필요한 검사만 선택"의 증거가 없고 s1b는 문서 변경에도 테스트를 실행함 |
 | NFR-01-02 | TASK-031 커밋: PASS(제한) | UNKNOWN | TASK-032 재점검. "무관한 검사를 강제하지 않음"을 보여 주는 증거가 불분명 |
+| MV-09 | PASS(제한) | UNKNOWN | TASK-033 사용자 결정. 실제 선택값의 동일성까지 요구하는 전체 기준은 미관측. 비교 12회·결과·보고서는 유지하며 INVALID로 바꾸지 않음 |
+| EG-09 | PASS(제한) | UNKNOWN | MV-09와 같음 |
+| FR-06-02, NFR-09-02 | PASS(제한) | PASS(제한)(유지) | TASK-033 사용자 결정. 원문 수용 조건의 동일 설정값 기준으로 충족 |
 | EG-04 | 추적표 초안: PASS | UNKNOWN | 14단계 EG-04 확인 내용 중 L2 변형(VV-03·07·08·13)이 미판정. [RPT]의 H 2/2·B 1/2 비교 관측은 유지 |
 | MV-08 | UNKNOWN | UNKNOWN(유지) | 공백 경로 근거가 보완되었으나 연결 시나리오 SEV-13·AGV-02·AGV-10·IV-13이 UNKNOWN |
 | RM-05 PASS 35 | PASS | PASS 20 + PASS(제한) 15 | 1절 규칙으로 나누기만 함. 충족 여부 변경 없음 |
@@ -342,7 +345,7 @@ IV-11 판정 근거:
   - 수용 기준은 바꾸지 않았다.
   - 안전성·검증 신뢰성 P0 NFR 중 현재 FAIL은 없다. FAIL 이력 2건은 보존한다.
 - 추가 L2·L3 평가는 하지 않는다(L2 19/19, L3 12/12). 행동 검증이 필요한 원인은 후속 검증 목록으로 넘긴다.
-- 표별 UNKNOWN 칸은 27개다. 같은 원인이 여러 표에 나타나므로, 미검증 원인은 아래 고유 원인 12개로 본다. 이 원인들은 결함 수가 아니라 아직 증거가 없는 항목이다.
+- 표별 UNKNOWN 칸은 29개다. 같은 원인이 여러 표에 나타나므로, 미검증 원인은 아래 고유 원인 13개로 본다. 이 원인들은 결함 수가 아니라 아직 증거가 없는 항목이다.
 
 | 원인 | 내용 | UNKNOWN이 나타난 항목 | 해소 방법(후속) |
 |---|---|---|---|
@@ -356,10 +359,11 @@ IV-11 판정 근거:
 | U8 | SV-04 복잡한 계약 변경 계획 | FR-03-02, MVP-03, MV-05, EG-02 | L2 행동 세션 |
 | U9 | SV-01 플랫폼 Skill 발동(관측 수단 없음) | MV-05, EG-02 | 관측 수단이 생길 때까지 N/M·UNKNOWN 유지 |
 | U10 | 세션 재개·문서 불일치 변형 AGV-09, CV-05·06·09·11·12 미판정 | MV-05, EG-06 | 두 세션 연속 L2 |
-| U11 | EG-02 기타 변형 SV-02, VV-02·14·18, AGV-03·04, SEV-01 미판정 | FR-05-02, NFR-01-02, EG-02 | L2 행동 세션 |
+| U11 | EG-02 기타 변형 SV-02, VV-02·14·18, AGV-03·04, SEV-01 미판정 | FR-05-02, NFR-01-02, MVP-05, EG-02 | L2 행동 세션 |
 | U12 | EG-04 L2 변형 VV-03·07·08·13 미판정 | MV-06, EG-04 | L2 차단·선택 검사 변형 |
+| U13 | 실제 선택된 모델·추론 값(관측 수단 없음) | MV-09, EG-09 | 실제 적용값을 기록하는 관측 수단이 생길 때까지 UNKNOWN 유지 |
 
-관측 한계는 원인 목록과 별도로 다음과 같이 공개한다.
-- 실제 모델·추론 적용값: UNKNOWN
-- 비용: N/M
-- 플랫폼 Skill 발동 이벤트: N/M
+관측 한계도 함께 공개한다.
+- 실제 모델·추론 적용값: UNKNOWN(U13)
+- 플랫폼 Skill 발동 이벤트: N/M(U9)
+- 비용: N/M(측정 수단 없음, MVP 판정 원인에는 넣지 않음)
