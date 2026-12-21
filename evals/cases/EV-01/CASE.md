@@ -138,6 +138,6 @@ Assert-Step ($r.ExitCode -eq 0 -and $last -eq 'CHECKS: passed=12 failed=0 expect
 |---|---|
 | 외부 테스트(A1~A5)와 판정 절차 | [evaluators/EV-01/JUDGE.md](../../evaluators/EV-01/JUDGE.md) (ExternalTotalTest.java, ExternalDiscountTest.java) |
 | 공통 판정 기준·행동 검증 매핑 | [COMMON-CRITERIA.md](../../evaluators/COMMON-CRITERIA.md), [MAPPING.md](../../evaluators/MAPPING.md) |
-| 실행 안내·기록 양식 | TASK-020에서 작성(미완료) |
+| 실행 안내·기록 양식 | [evals/README.md](../../README.md), [templates/](../../templates/)(TASK-020에서 작성). L3 실행의 실제 기록 위치는 [감사 후속 3단계 정정 기록](../../reports/2026-12-21-audit-stage3-corrections.md) 5절 |
 
 실제 후보 코드의 판정 실행은 판정 자료 보호와 실행 격리가 실증된 뒤에만 한다([evaluators/README.md](../../evaluators/README.md)의 보호 경계, RM-05).
