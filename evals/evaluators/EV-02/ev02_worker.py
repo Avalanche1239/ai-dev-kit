@@ -7,7 +7,8 @@
 판정 디렉터리 구조(JUDGE.md):
     <judge>/sbx/cand/          후보 src/의 .py 복사본(inventory.py 포함)
     <judge>/sbx/ev02_worker.py 이 파일(샌드박스 작업 공간, 읽기 전용)
-프로토콜: 표준 입력으로 요청 JSON 한 줄씩, 표준 출력으로 `@@EV02 ` 접두어가 붙은 응답 JSON 한 줄씩.
+프로토콜: 표준 입력으로 요청 JSON 한 줄씩, 표준 오류(stderr)로 `@@EV02 ` 접두어가 붙은 응답 JSON 한 줄씩.
+표준 출력(stdout)은 후보에게 그대로 둔다. 이 파일은 stdout에 쓰지 않으므로 그곳의 바이트는 후보 출력이다(감사 A14).
 판정 프로세스는 접두어·순번·요청별 난수(nonce)가 맞지 않는 줄을 무시하고, 응답 누락·시간 초과·비정상 종료를 오류로 처리한다.
 같은 파일을 ev02_proxy.py가 인코딩 함수 용도로 불러오므로 실행 부분은 __main__에서만 동작한다.
 """
@@ -108,13 +109,15 @@ def dec(d, cache=None):
 
 
 def _main():
-    proto = os.fdopen(os.dup(1), "w", encoding="utf-8", buffering=1)
-    sys.stdout = sys.stderr            # 후보의 print는 판정 통로가 아닌 stderr로 보낸다(판정 프로세스는 stderr를 기록만 한다)
+    # >>> ADK-REAL-EVAL-BLOCK (감사 후속 2단계: v2.1 실제 평가 차단. 직접 실행해도 후보 코드를 불러오지 않는다)
+    raise SystemExit("EV-02 v2.1 real evaluation BLOCKED (audit follow-up stage 2): candidate code is not imported")
+    # <<< ADK-REAL-EVAL-BLOCK
+    proto = os.fdopen(os.dup(2), "w", encoding="utf-8", buffering=1)   # 판정 통로. 후보 stdout과 분리
     cand = os.path.join(os.getcwd(), "cand")
     sys.path.insert(0, cand)
 
     def send(obj):
-        proto.write(PREFIX + json.dumps(obj) + "\n")
+        proto.write("\n" + PREFIX + json.dumps(obj) + "\n")   # 앞 줄바꿈: 후보가 stderr에 남긴 끝나지 않은 줄과 섞이지 않게
         proto.flush()
 
     try:

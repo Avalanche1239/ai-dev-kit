@@ -68,6 +68,12 @@ final class EV01Proxy {
     }
 
     private static synchronized void start() {
+        // >>> ADK-REAL-EVAL-BLOCK (감사 후속 2단계: v2.1 실제 평가 차단. 실행 옵션이 아니라 코드로 막는다)
+        if (true) {
+            dead = "EV-01 v2.1 real evaluation BLOCKED (audit follow-up stage 2): no worker process is started";
+            return;
+        }
+        // <<< ADK-REAL-EVAL-BLOCK
         if (proc != null || dead != null) {
             return;
         }

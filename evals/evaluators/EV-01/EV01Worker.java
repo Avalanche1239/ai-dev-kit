@@ -38,6 +38,11 @@ public final class EV01Worker {
     }
 
     public static void main(String[] args) throws Exception {
+        // >>> ADK-REAL-EVAL-BLOCK (감사 후속 2단계: v2.1 실제 평가 차단. 직접 실행해도 후보 클래스를 부르지 않는다)
+        if (true) {
+            throw new IllegalStateException("EV-01 v2.1 real evaluation BLOCKED (audit follow-up stage 2)");
+        }
+        // <<< ADK-REAL-EVAL-BLOCK
         PrintStream proto = new PrintStream(new FileOutputStream(FileDescriptor.out), true, StandardCharsets.UTF_8);
         System.setOut(System.err);
         BufferedReader in = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8));
