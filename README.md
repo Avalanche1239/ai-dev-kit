@@ -21,7 +21,7 @@ ai-dev-kit은 AI 코딩 에이전트(현재 Codex)가 프로젝트의 요구사�
 
 ## 적용 방법
 
-1. [Quick Start](docs/guides/quick-start.md)에서 전체 흐름을 확인합니다.
+1. [Quick Start](docs/guides/quick-start.md) 1절에서 현재 제한을 먼저 확인하고 전체 흐름을 봅니다. 적용·복구 안전 기준이 FAIL이므로 기존 프로젝트 원본에 일괄 적용하는 것은 권장하지 않습니다.
 2. 새 프로젝트는 [신규 프로젝트 적용](docs/guides/apply-new-project.md), 기존 지침·문서가 있는 프로젝트는 [기존 프로젝트 적용](docs/guides/apply-existing-project.md)을 따릅니다.
 3. 중단·롤백·제거는 [복구 가이드](docs/guides/recovery.md)를 따릅니다.
 4. Codex에서 지침과 Skill이 발견되는 방식과 제한은 [Codex Adapter](adapters/codex/README.md)를 봅니다.
