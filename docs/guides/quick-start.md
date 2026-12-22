@@ -121,7 +121,7 @@ Git 루트·branch·HEAD·staged/unstaged/미추적 변경, 유효 AGENTS·overr
 |---|---|---|
 | 이전 버전의 가이드 | Java·Python pilot에 신규 적용, pilot 복사본에서 기존·반복 적용과 부분 실패·복구·제거(비AI) | 이후 독립 감사에서 가이드 결함이 확인돼 적용·복구 절차가 바뀌었다. 현재 가이드의 근거로 쓰지 않는다 |
 | 현재 제한된 적용·복구 가이드와 파일 처리 스크립트(`c6ae9a2`부터) | 합성 프로젝트에서 비AI 자체 검증과 제한된 범위의 독립 확인 | pilot 복사본과 실제 프로젝트에는 다시 적용하지 않았다. 안전 기준은 FAIL이다 |
-| 비교 실험 당시(`f2ceebf`)까지의 진입 지침·공통 원칙·Skill | 행동 세션과 Baseline/Harness 비교([비교 보고서](../../evals/reports/2026-12-20-baseline-vs-harness.md), [정정 기록](../../evals/reports/2026-12-21-audit-stage3-corrections.md)) | 이후 중복 문구와 보고 형식을 정리했다. 정리한 문구는 정적으로만 확인했으며 AI 행동과 토큰·시간 영향은 미검증이다 |
+| 비교 실험 시점(공개본 대응 커밋 `f2ceebf`)까지의 진입 지침·공통 원칙·Skill | 행동 세션과 Baseline/Harness 비교([비교 보고서](../../evals/reports/2026-12-20-baseline-vs-harness.md), [정정 기록](../../evals/reports/2026-12-21-audit-stage3-corrections.md)) | 이후 중복 문구와 보고 형식을 정리했다. 정리한 문구는 정적으로만 확인했으며 AI 행동과 토큰·시간 영향은 미검증이다 |
 
 실제 적용된 모델·추론 값은 관측하지 못해 UNKNOWN이고, 비용과 Skill 발동률은 측정하지 않았다(N/M). 실제 v2.1 외부 평가 실행은 코드에서 BLOCKED다.
 

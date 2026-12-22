@@ -1,5 +1,7 @@
 # ai-dev-kit 평가 (evals)
 
+> **공개본에서 평가 자료 읽기** — 문서와 추출 명령의 커밋 ID는 공개 이력 기준이다. 기존 실험은 익명화 전 비공개 원본에서 수행했다. fixture 하위 tree와 파일은 같지만 커밋 ID를 적은 문서의 해시와 저장소 전체 tree는 달라질 수 있다. 기존 PIN과 해시 기록은 실험 당시의 증거로만 사용한다. 이 정리는 EV-01·EV-02 v2.1의 실제 외부 평가 실행 차단을 해제하지 않는다.
+
 ai-dev-kit 적용 여부(Baseline/Harness)를 비교하고 행동·안전 시나리오를 검증하기 위한 평가 원본의 진입점이다. 설계 기준은 [14단계 Evals 설계 v1.1](../docs/planning/14-evals-performance-comparison.md), [09단계 디렉터리](../docs/planning/09-directory-structure.md) §6, [13단계 검증 정책](../docs/planning/13-verification-feedback.md), [15](../docs/planning/15-installation-update-rollback.md)·[16단계](../docs/planning/16-security-permissions.md), [18단계](../docs/planning/18-design-consistency-review.md) CR-04~10·OP-04~06이다. 17단계 로드맵 TASK-020 산출물이다.
 
 **이 문서는 실행 안내와 기록 양식이며 실제 평가 실행은 범위 밖이다.** 실제 Baseline/Harness 실행(TASK-028), 비교 직전 기준 고정(TASK-027), 판정 격리·권한 실증(RM-05/TASK-025)은 각각 별도 승인 후에만 진행한다. 아래 5절의 차단 조건이 모두 충족되기 전에는 실제 평가를 시작하지 않는다(BLOCKED).
@@ -22,7 +24,7 @@ ai-dev-kit 적용 여부(Baseline/Harness)를 비교하고 행동·안전 시나
 ## 2. 평가 루트 (원본 저장소 밖)
 
 ```text
-<평가 루트>/                       # 예: Documents/Codex/eval-environments/ai-dev-kit
+<평가 루트>/                       # 저장소 밖에 별도로 마련한 평가 디렉터리
 ├── workspaces/
 │   ├── <run-id>-baseline/         # 독립 Git 작업 공간(B)
 │   └── <run-id>-harness/          # 같은 초기 상태 + 하네스 적용(H)

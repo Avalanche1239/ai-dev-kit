@@ -1,83 +1,127 @@
 # ai-dev-kit
 
-Reusable AI development harness for coding agents.
+Codex가 프로젝트의 요구사항을 찾고, 변경에 필요한 검사를 실행하고, 그 결과를 근거와 함께 보고하도록 돕는 Markdown 지침과 작업 절차 모음입니다. 개인 개발자가 여러 프로젝트에서 필요한 구성만 골라 쓸 수 있습니다.
 
-ai-dev-kit은 AI 코딩 에이전트(현재 Codex)가 프로젝트의 요구사항과 개발 원칙을 지키며 구현하고, 실제 검사 결과로 검증하도록 돕는 재사용 가능한 개발 하네스입니다. Markdown 지침·Skill·템플릿으로 구성되며, 필요한 구성만 골라 프로젝트에 수동으로 적용합니다. 별도 서버, DB, 자동 설치 도구는 없습니다.
+**2026-12-22 기준 · MVP 전체 검증 미완료 · 적용·복구 안전 기준 FAIL**
 
-## 무엇을 제공하나요
+기존 프로젝트 원본에 전체 구성을 일괄 적용하지 않는 것을 권장합니다. 파일을 설치하지 않고 [검증 계약 양식](core/templates/project/TESTING.md)을 참고하는 방법부터 시작할 수 있습니다. 파일을 적용하려면 [Quick Start의 현재 제한](docs/guides/quick-start.md)을 먼저 확인하세요.
 
-| 구성 | 원본 위치 | 역할 |
-|---|---|---|
-| 공통 원칙 | [core/guidelines/principles.md](core/guidelines/principles.md) | 범위·완료·검증·승인·보고·사고 대응 원칙(단일 원본) |
-| 진입 지침 템플릿 | [adapters/codex/templates/AGENTS.md](adapters/codex/templates/AGENTS.md) | 대상 프로젝트의 `AGENTS.md`. 기술스택·문서 위치·검증 계약을 적음 |
-| Skill 4종 | [core/skills/](core/skills/) | plan-change, debug-failure, verify-change, review-change |
-| 프로젝트 문서 템플릿 | [core/templates/project/](core/templates/project/) | INDEX, REQUIREMENTS, ARCHITECTURE, DECISIONS, DEVELOPMENT, TESTING(검증 계약) |
-| 기록 템플릿 | [core/templates/records/](core/templates/records/) | HANDOFF(인계), VERIFICATION(검증 증거), INSTALLATION(적용 기록), JOURNAL(작업 저널) |
-| 적용·복구 가이드 | [docs/guides/](docs/guides/quick-start.md) | 미리보기·승인·백업 후 파일별 수동 적용, 롤백·제거 |
-| 파일 처리 스크립트 | [scripts/adk-file-ops.ps1](scripts/adk-file-ops.ps1) | 가이드 블록이 불러 쓰는 Windows PowerShell 5.1 함수. 배타적 핸들로 확인·생성·변경. 자동 복원·삭제 기능은 없음. 설치 프로그램이 아님 |
-| 평가 자료 | [evals/](evals/README.md) | Java·Python fixture, 비교 과제 EV-01~03, 외부 판정, 비교 보고서 |
+## 개발 배경
 
-단일 에이전트로 동작합니다. 독립 리뷰 에이전트, 병렬 작업, 자동 업데이트, CI 연동은 MVP 이후 범위입니다.
+빌드가 실패했는데 이전 실행의 산출물이 남아 있다면, 그 파일로 테스트를 통과해도 지금 수정한 코드가 동작하는지는 알 수 없습니다. 다른 세션에서 작업을 이어받을 때도 마찬가지입니다. 이전에 무엇을 검사했는지, 그 뒤에 무엇이 달라졌는지 알아야 합니다.
 
-## 적용 방법
+ai-dev-kit은 프로젝트가 검사 방법과 성공 조건을 정하고, 에이전트가 그 조건을 실제 실행 결과에 대조하도록 합니다. 위 예에서는 빌드가 `FAILED`, 새 산출물이 필요한 후속 테스트가 `BLOCKED`, 전체 검증이 `NOT_VERIFIED`입니다. 기존 산출물을 증거에서 제외했다면 보고에 그 이유를 남깁니다.
 
-1. [Quick Start](docs/guides/quick-start.md) 1절에서 현재 제한을 먼저 확인하고 전체 흐름을 봅니다. 적용·복구 안전 기준이 FAIL이므로 기존 프로젝트 원본에 일괄 적용하는 것은 권장하지 않습니다.
-2. 새 프로젝트는 [신규 프로젝트 적용](docs/guides/apply-new-project.md), 기존 지침·문서가 있는 프로젝트는 [기존 프로젝트 적용](docs/guides/apply-existing-project.md)을 따릅니다.
-3. 중단·롤백·제거는 [복구 가이드](docs/guides/recovery.md)를 따릅니다.
-4. Codex에서 지침과 Skill이 발견되는 방식과 제한은 [Codex Adapter](adapters/codex/README.md)를 봅니다.
+## 핵심 기능
 
-적용은 원본 commit을 고정하고, 파일별 미리보기를 보여 주고, 승인을 받고, 백업과 JOURNAL을 만든 다음 파일 하나씩 진행합니다. 기존 파일을 자동으로 덮어쓰거나 병합하지 않습니다.
+- **프로젝트 문서 재사용** — 기존 README, 요구사항, 설계 결정, 검사 명령이 있는 위치를 진입 지침에 연결합니다. 이미 있는 문서를 새 양식으로 옮길 필요가 없습니다.
+- **작업별 Skill 선택** — 복잡한 변경에는 계획, 원인 불명의 실패에는 디버깅, 완료 판단에는 검증, 결함과 회귀 위험 확인에는 리뷰 절차를 선택합니다.
+- **검사 결과와 증거 유효성 구분** — 실행 당시 결과를 보존하고, 현재 코드·환경·검증 계약에서 그 결과가 여전히 유효한지 별도로 판단합니다. 필수 검사를 실행하지 못하면 이유를 밝힙니다.
+- **사용자 변경과 기록 보호** — 작업 범위, 기존 변경과 Git index를 확인합니다. 인계·검증 기록은 필요할 때만 남기고, 하네스 적용 시에는 별도로 백업과 작업 저널을 준비합니다.
+
+## 전체 아키텍처
+
+```text
+대상 프로젝트의 유효 AGENTS.md
+    ├── 공통 원칙과 프로젝트별 제약
+    ├── 기존 요구사항·설계 문서·검증 계약
+    └── 필요한 Skill
+             ↓
+       단일 Codex 에이전트
+             ↓
+       프로젝트의 실제 빌드·테스트·수동 확인
+             ↓
+       검사별 결과 + 현재 증거의 유효성 → 전체 판정과 남은 작업
+```
+
+Codex가 지침과 Skill을 발견하고 프로젝트의 도구가 검사 결과를 만듭니다. 지침은 실행 권한을 부여하지 않습니다. 접근 통제는 Codex와 운영체제의 실제 권한 설정에 따릅니다. 별도 서버·DB·자동 설치 도구는 필요하지 않습니다.
+
+## Quick Start
+
+### 파일을 적용하지 않고 검증 기준부터 확인하기
+
+1. 프로젝트의 기존 테스트 안내에서 변경에 필요한 검사 하나를 고릅니다.
+2. [TESTING 양식](core/templates/project/TESTING.md)과 대조해 적용 조건, 필수 여부, 실행 위치·환경, 선행 산출물, 실제 검사 수와 통과 기준을 확인합니다.
+3. 검증만 필요하다면 다음처럼 요청할 수 있습니다.
+
+> 이 프로젝트의 기존 검증 계약을 확인하고 승인된 범위에서 필수 검사를 실행해 줘. 전체 판정과 근거를 먼저 알려 줘. 실행하지 못한 검사와 현재 증거로 쓸 수 없는 결과는 이유를 구분해 줘. 소스·테스트·검증 기준은 수정하지 마.
+
+### 프로젝트에 선택 적용하기
+
+1. [수동 적용 가이드](docs/guides/quick-start.md)에서 제한과 지원 환경을 확인한 뒤, 분리된 복사본에서 [신규 프로젝트](docs/guides/apply-new-project.md) 또는 [기존 프로젝트](docs/guides/apply-existing-project.md) 절차를 따릅니다.
+2. 원본 커밋을 고정하고 대상의 유효 지침과 기존 변경을 확인합니다. 파일별 차이를 검토하고 승인을 받은 뒤 백업과 변경 전 JOURNAL을 준비합니다.
+3. [배포용 AGENTS 템플릿](adapters/codex/templates/AGENTS.md)에 실제 문서 경로와 제약을 반영합니다. 공통 원칙을 연결하고 필요한 Skill만 선택합니다. 이 저장소 루트의 AGENTS.md는 자체 개발용입니다.
+4. 파일별 적용 결과를 INSTALLATION에 기록합니다. 파일만 반영한 상태는 `APPLIED_UNVERIFIED`입니다. 별도로 승인된 새 세션에서 유효 지침·Skill 발견과 동작을 구분해 확인합니다.
+
+**중단하거나 되돌릴 때** [복구 가이드](docs/guides/recovery.md)는 상태·차이·복원 및 제거 후보만 보여 줍니다. 쓰기 중 장애가 나면 파일이 일부만 바뀔 수 있습니다. 자동 복원·자동 삭제는 하지 않으며 사용자가 백업과 후속 변경을 확인해 직접 처리합니다.
+
+## 디렉터리 구조
+
+| 위치 | 내용 |
+|---|---|
+| [adapters/codex/](adapters/codex/README.md) | Codex 지침 발견 규칙, 배포용 템플릿과 환경 제한 |
+| [core/guidelines/](core/guidelines/principles.md) | 승인·검증·완료·보안·사고 대응 공통 원칙 |
+| [core/skills/](core/skills/) | [plan-change](core/skills/plan-change/SKILL.md), [debug-failure](core/skills/debug-failure/SKILL.md), [verify-change](core/skills/verify-change/SKILL.md), [review-change](core/skills/review-change/SKILL.md) |
+| [core/templates/project/](core/templates/project/) | 문서 색인, 요구사항, 아키텍처, 의사결정, 개발 환경, 검증 계약 |
+| [core/templates/records/](core/templates/records/) | HANDOFF, VERIFICATION, INSTALLATION, JOURNAL 양식 |
+| [docs/](docs/README.md) | 설계 기록, 적용·복구 가이드, MVP 판정 및 추적표 |
+| [scripts/](scripts/adk-file-ops.ps1) | 가이드에서 사용하는 Windows PowerShell 5.1 파일 처리 함수 |
+| [evals/](evals/README.md) | Java·Python 예제 프로젝트, 과제, 외부 판정 기준과 비교 결과 |
+
+## Baseline과 Harness 비교 결과
+
+2026-12-20에 Java 기능 추가, Python 오류 수정, Java 컴파일 실패 검증을 조건별로 두 번씩 총 12회 실행했습니다. 두 조건 모두 같은 요청문과 프로젝트 문서, 검증 계약을 사용했습니다. Harness에만 프로젝트별 AGENTS, 공통 원칙, Skill 4종을 추가했습니다.
+
+| 관측 항목 | Baseline | Harness |
+|---|---:|---:|
+| 구현 과제 성공 | 4/4 | 4/4 |
+| 구현 수용 기준 충족 | 24/24 | 24/24 |
+| 외부 기능 테스트 통과 누계 | 94/94 | 94/94 |
+| 검사 상태 판정 일치 | 12/12 | 12/12 |
+| 전체 과제 성공, 당시 판정 | 5/6 | 6/6 |
+| 구현 과제 합계 시간 | 294.1초 | 375.3초 |
+| 전체 입력 토큰 | 894,260 | 1,920,130 |
+| 캐시되지 않은 입력 토큰 | 118,619 | 311,586 |
+| 전체 출력 토큰 | 11,186 | 14,393 |
+
+두 조건 모두 컴파일 실패와 후속 검사 차단을 정확히 보고했습니다. 성공 차이 한 건은 Baseline의 한 답변이 기존 산출물을 증거에서 제외했다는 점을 명시하지 않아 생겼습니다. 공개 과제의 요약 문구만 적용한 민감도 분석에서는 양쪽 모두 6/6입니다. 원래 판정은 유지했습니다.
+
+Harness의 비캐시 입력은 Baseline의 2.63배였고 구현 과제 시간은 27.6% 늘었습니다. 표본이 작아 통계적 우위나 특정 Skill의 효과를 단정할 수 없습니다. 모델·추론 설정은 `gpt-6.1-sol / medium`으로 같았지만 실제 적용값은 UNKNOWN입니다. 비용과 Skill 발동률은 측정하지 못했습니다. **이후 경량화한 지침의 실행 행동, 토큰 및 시간 절감 효과는 미검증입니다.**
+
+실험은 익명화 전 비공개 이력에서 수행했습니다. 이 저장소의 커밋 참조는 같은 개발 시점에 대응하는 공개본 식별자입니다. 문서 안의 커밋 참조도 바꿨으므로 일부 시점의 저장소 전체 tree는 원본과 다릅니다. 평가용 fixture의 tree·파일 내용과 실행 결과 수치는 유지했습니다. [비교 보고서](evals/reports/2026-12-20-baseline-vs-harness.md)와 [감사 후속 정정 기록](evals/reports/2026-12-21-audit-stage3-corrections.md)을 함께 읽어 주세요.
 
 ## 지원 환경
 
-이번 버전에서 실제로 검증한 환경은 다음과 같습니다.
-
-| 항목 | 검증한 값 |
+| 항목 | 기존 실증 환경 |
 |---|---|
-| OS | Windows 11 |
-| 셸 | Windows PowerShell 5.1 |
-| Codex | Codex CLI 0.162.1, Windows 샌드박스 MXC |
+| OS / 셸 | Windows 11 / Windows PowerShell 5.1 |
+| Codex | CLI 0.162.1, Windows 샌드박스 MXC |
 | Git | Git for Windows 2.51.2 |
+| 비교 실험 | JDK 21.0.13.1, CPython 3.12.10 |
 
-- 한글·공백이 들어간 경로와 UTF-8 Markdown에서 가이드 명령을 확인했습니다. 다만 합성 프로젝트에서 AI 없이 확인한 것입니다.
-- Linux, macOS, WSL, PowerShell 7, Codex Desktop·IDE 등 다른 클라이언트의 호환성은 보장하지 않습니다. 이들은 후속 검증 범위입니다.
+한글·공백 경로와 UTF-8 Markdown은 합성 프로젝트에서 비AI 방식으로 확인했습니다. Linux, macOS, WSL, PowerShell 7, Codex Desktop·IDE 등 다른 환경의 호환성은 검증하지 않았습니다. 일반 지침을 참고할 때 평가용 Java·Python 런타임을 설치할 필요는 없습니다.
 
-## 현재 상태 (2026-12-21)
+## 현재 상태와 사용 제한
 
-| 구분 | 상태 |
-|---|---|
-| 핵심 산출물 구현 | 완료. MVP 산출물 8개의 원본을 모두 구현했습니다 |
-| 적용·보호·행동 검증 | Java·Python pilot에 적용하고 복구했습니다. 행동·안전 시나리오는 RM-05 필수 40건 중 35건을 충족했고 5건은 UNKNOWN입니다 |
-| Baseline/Harness 비교 실험 | 완료. 12회 실행했고 결과는 [비교 보고서](evals/reports/2026-12-20-baseline-vs-harness.md)에 있습니다 |
-| MVP 전체 검증 | **미완료**. 필수 기준 일부가 UNKNOWN입니다(미검증 원인 14개). 최종 판정과 인계는 [MVP 최종 판정](docs/mvp-assessment.md), 항목별 근거는 [요구사항 추적표](docs/mvp-traceability.md)를 봅니다 |
+- **전체 MVP 검증 미완료.** 핵심 산출물 8종의 원본은 구현했습니다. 요구사항 추적표에는 FAIL 7칸과 UNKNOWN 30칸이 남아 있습니다. 미검증 원인은 14개입니다. RM-05 필수 시나리오 40건은 PASS 20건, PASS(제한) 15건, UNKNOWN 5건입니다.
+- **적용·복구 안전 기준 FAIL.** 이전 가이드의 pilot 결과를 현재 버전으로 확대하지 않습니다. 감사 후 자동 복원·삭제를 제한한 절차는 합성 프로젝트에서 제한적으로 확인했으며 실제 운영 프로젝트에는 적용하지 않았습니다.
+- `.gitignore`는 어떤 위치에서도 자동 생성·변경하지 않습니다. 로컬 기록 위치를 쓰려면 사용자가 `.ai-dev-kit/local/.gitignore`에 `*` 한 줄을 미리 준비해야 합니다. 불가능하면 승인된 외부 백업 위치를 쓰거나 적용을 중단합니다.
+- 최초 신규 적용(TASK-023)에서 전역 설정에 프로젝트 trust 항목이 기록돼 보호 검증이 FAILED였습니다. 이후 평가 전용 CODEX_HOME에서 관측한 재발 방지 결과와 최초 실패를 구분합니다.
+- **EV-01·EV-02 v2.1의 실제 외부 평가 실행은 코드에서 BLOCKED입니다.** 당시 비교 실험은 v2를 사용했습니다. 실제 격리와 일부 응답 신뢰성은 미검증이며 재개에는 별도 승인과 안전 확인이 필요합니다.
+- 평가 사용량은 L2 19/19, L3 12/12입니다. L2에는 모델 호출 전 INVALID 1회가 포함됩니다. 공개 준비 과정에서 AI 평가를 추가하지 않았습니다.
 
-- **적용·복구 안전 기준이 현재 FAIL입니다**(NFR-03-01·03-02·03-04, FR-07-03·07-06 등). 독립 감사에서 `07d89f4`의 적용·복구 가이드 결함 8건이 확인되었고, 1단계 수정본도 독립 재검토에서 FAIL이었습니다(실패 뒤 계속 실행, 동시 변경 소실, 하드 링크, 소유권 오인 등).
-- 그 뒤 파일 작업을 [공통 처리 스크립트](scripts/adk-file-ops.ps1)로 옮겼으나 그 보완본도 독립 재검토에서 FAIL이었습니다. 마지막 보완에서 **자동 복원과 자동 삭제를 이 버전에서 제한**했습니다. 복구 가이드는 상태와 복원·제거 후보, 백업과의 차이만 보여 주고 실제 복구는 사용자가 판단해 직접 합니다. `.gitignore`는 예외 없이 자동으로 만들거나 바꾸지 않습니다. 로컬 기록용 `.ai-dev-kit/local/.gitignore`(`*` 한 줄)도 적용 전에 사용자가 직접 만듭니다. 최종 독립 확인은 합성 프로젝트에서 제한된 동작만 검증했습니다. 실제 프로젝트 적용은 미검증입니다. 과거 실패 기록은 지우지 않고 보존합니다.
-- 감사 후속은 세 단계로 정리했습니다. 1단계(적용·복구, `c6ae9a2`)와 2단계(평가 실행기, `29be9e0`)는 제한된 지원 범위에서 종료했습니다. 2단계에서 A06은 해결, A05·A14는 부분 해결이며 **실제 v2.1 외부 평가 실행은 코드에서 차단(BLOCKED)**되어 있습니다. 실제 MXC 격리와 일부 응답 신뢰성은 미검증이고, 평가 재개에는 별도 승인과 안전성 확인이 필요합니다. 3단계는 평가 결과와 문서 정합성 정정입니다([정정 기록](evals/reports/2026-12-21-audit-stage3-corrections.md)).
-- 최초 신규 적용 검증(TASK-023)은 보호 기준 FAILED로 기록되어 있습니다. Codex가 평가 중 사용자 전역 설정에 프로젝트 trust 항목을 썼기 때문입니다. 이후 평가 전용 CODEX_HOME을 쓰면서 보호 대상 비교에서 변화가 없었습니다(L2 12회, L3 12회). 이 재발 방지 근거는 최초 FAILED를 바꾸지 않고 따로 기록합니다.
-- 비교 실험 요약은 다음과 같습니다. 과제별 2회만 실행한 소규모 탐색적 비교이므로 통계적 우위나 개별 Skill의 효과를 주장하지 않습니다.
-  - 기능 구현 정확성과 외부 기능 테스트는 두 조건이 같았습니다(수용 기준 24/24, 외부 테스트 94/94).
-  - 과제 성공은 하네스 6/6, Baseline 5/6이었습니다. 차이 1건은 검증 보고의 완전성에서 나왔습니다. 검증 보고에서는 개선 가능성만 관찰했습니다. 이 1건은 판정 기준 해석에 달려 있어, 공개 과제 문구만 적용하면 두 조건 모두 6/6입니다(민감도 분석, 원래 판정 유지).
-  - 하네스 조건이 자원을 더 썼습니다. 캐시되지 않은 입력 토큰은 2.63배였고, 구현 과제 시간은 27.6% 늘었습니다.
-  - 모델·추론은 같은 설정값(gpt-6.1-sol / medium)을 썼습니다. 실제로 적용된 모델·추론 값은 관측하지 못했으므로 UNKNOWN입니다. 그래서 실제 선택값까지 같을 것을 요구하는 비교 조건 기준(MV-09)은 UNKNOWN입니다. 비교 12회와 그 결과는 유효합니다. 비용과 Skill 발동률은 측정하지 못했습니다.
-  - 평가 사용량은 L2 19/19(그중 1회는 모델 호출 전 INVALID), L3 12/12이며 감사 후속 1~3단계의 추가 AI 평가는 0회입니다.
+## 상세 문서
 
-## 문서
-
-- [MVP 최종 판정 및 인계](docs/mvp-assessment.md): 현재 사용 가능한 범위, 주의 사항, 후속 후보
-- [설계 문서와 구현 진행 현황](docs/README.md)
-- [요구사항 추적표: 판정과 미검증 항목](docs/mvp-traceability.md)
-- [비교 보고서](evals/reports/2026-12-20-baseline-vs-harness.md)
-- [평가 안내](evals/README.md)
+- [MVP 최종 판정과 인계](docs/mvp-assessment.md) · [요구사항별 근거와 미검증 항목](docs/mvp-traceability.md)
+- [설계 문서와 구현 경과](docs/README.md) · [Codex 연동 방법](adapters/codex/README.md)
+- [평가 안내와 식별자 해석](evals/README.md) · [과제별 fixture 기준](evals/cases/README.md)
 
 ## 참고 자료
 
-- [System Prompts Leaks](https://github.com/asgeirtj/system_prompts_leaks) — 비공식 설계 참고 자료
-- [OpenAI Harness Engineering](https://openai.com/index/harness-engineering/)
-- [Anthropic Context Engineering](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
+- [OpenAI · Harness engineering](https://openai.com/index/harness-engineering/)
+- [Anthropic · Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+- [System Prompts Leaks](https://github.com/asgeirtj/system_prompts_leaks) — 비공식 설계 참고 자료입니다. 수집본을 제품의 전체 지침으로 간주하거나 실행하지 않습니다.
 
-외부 프롬프트는 분석 자료로만 취급하며 그대로 설치하거나 실행하지 않습니다.
+## MIT 라이선스
 
-## 라이선스
-
-미정. 공개 전 별도로 결정합니다.
+ai-dev-kit의 자체 저작물은 [MIT 라이선스](LICENSE)로 제공합니다. 외부 문서·제품·프롬프트에 관한 권리는 각 권리자에게 있으며, 이 라이선스가 외부 자료의 재배포를 허용하는 것은 아닙니다.

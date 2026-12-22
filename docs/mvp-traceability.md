@@ -1,5 +1,7 @@
 # MVP 요구사항 추적표 (TASK-031)
 
+> 이 문서는 당시의 판정과 제한을 보존한다. 커밋 ID는 비공개 원본에 대응하는 공개본 ID이며, 공개본에서 검사를 다시 수행한 결과가 아니다.
+
 - 상태: RM-07 TASK-031 산출물. TASK-032·033 사용자 결정까지 반영했다. **MVP 검증 미완료**: 필수 기준 UNKNOWN이 남아 있다(9절). 최종 판정과 인계는 [MVP 최종 판정 및 인계](mvp-assessment.md)에 있다.
 - 기준 commit: `1e2da72` (판정 대상 하네스 원본은 `f2ceebf`, 사고 대응 지침은 `d5fc8b9`부터 포함)
 - 기준 문서: [04 기능 요구사항](planning/04-functional-requirements.md), [05 비기능 요구사항](planning/05-non-functional-requirements.md), [06 MVP 범위](planning/06-mvp-scope.md), [17 로드맵](planning/17-development-roadmap.md) 4절 RM-07·5절, [14 평가](planning/14-evals-performance-comparison.md) EG-01~09, [시나리오 매핑](../evals/evaluators/MAPPING.md), [시나리오 배치](../evals/SCENARIO-PLAN.md)

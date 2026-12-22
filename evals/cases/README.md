@@ -1,5 +1,7 @@
 # 비교 과제 (evals/cases)
 
+> 아래 기준 커밋과 각 과제의 추출 명령은 공개본을 가리킨다. 원본과의 대조 범위는 [평가 안내](../README.md)를 참고한다.
+
 ai-dev-kit 성능 비교(L3)에 사용하는 고정 과제 EV-01~03의 정의와 초기 상태 재현 자료다. 설계 기준은 [14단계 Evals 설계](../../docs/planning/14-evals-performance-comparison.md)의 §3~§5이며 이 디렉터리는 그 내용을 실제 fixture revision에 고정한다.
 
 | ID | 스택 | 유형 | 기준 fixture | 변형 |

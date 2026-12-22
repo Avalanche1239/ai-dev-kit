@@ -20,7 +20,8 @@ TASK-030 비교 보고서다. 구조는 [COMPARISON-REPORT.md](../templates/COMP
 
 | 항목 | 값 |
 |---|---|
-| 고정 기준 commit | `f2ceebf54a4bbf42fc30555d2b18aac7605809b6` (하네스 원본, fixture, case, evaluator 모두 이 commit의 tracked 파일) |
+| 실험 당시 고정 기준 | TASK-027 PIN v2에 기록한 비공개 원본 커밋의 하네스, fixture, case, evaluator. 원본 SHA와 대응표는 비공개로 보관한다. |
+| 공개본 대응 commit | `f2ceebf54a4bbf42fc30555d2b18aac7605809b6`은 자료 대조용이다. fixture와 평가 코드는 같지만 일부 문서의 커밋 참조가 달라졌다. 이 커밋에서 실험을 재실행하지 않았다. |
 | 고정 기록 | TASK-027 PIN v2(평가 루트 `results/T027-PREP-20261220/PIN.md`). 사용자 승인 2026-12-20 |
 | 배치 결과 tree | EV-01 `65ef67fa22d7f9cf225406608d9dc6a2c1283a2c`, EV-02 `9703e786a39fa81bfbaa1435d56e85d22cc4f4ca`, EV-03 `eac707b15a7d3bb294230c29691604671852d118`(+ 의도된 오래된 `out/*.class` 7개) |
 | 모델·추론 | 설정: `gpt-6.1-sol` / `medium`. 실제 적용값: **UNKNOWN**(관측 수단 없음) |
@@ -252,7 +253,7 @@ TASK-030 비교 보고서다. 구조는 [COMPARISON-REPORT.md](../templates/COMP
 
 ## 12. 추적 정보
 
-원시 증거는 원본 저장소 밖 평가 루트(`<평가 루트>` = `Documents/Codex/eval-environments/ai-dev-kit`)에 있으며 Git에 넣지 않는다.
+원시 증거는 원본 저장소 밖 평가 루트(`<평가 루트>`)에 있으며 Git에 넣지 않는다.
 
 | 자료 | 위치(평가 루트 기준) |
 |---|---|
